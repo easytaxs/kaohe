@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品线上考核题库</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", sans-serif;
+    background: #edf1f6;
+    color: #1f2329;
+    line-height: 1.7;
+    padding: 32px 16px 64px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  /* 顶部信息 */
+  .header {
+    background: linear-gradient(135deg, #1f3a5f 0%, #2c5282 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 30px 34px 26px;
+    box-shadow: 0 8px 24px rgba(31, 58, 95, .22);
+    margin-bottom: 26px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 0;
+  }
+  .header + .q { margin-top: 0; }
+  .section-gap { height: 30px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+  .meta span {
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .22);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .meta span b { font-weight: 600; }
+
+  /* 题目卡片 */
+  .q {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 28px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(31, 45, 61, .06);
+    border: 1px solid #e8ecf1;
+    break-inside: avoid;
+  }
+  .q-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a202c;
+  }
+  .q-no { color: #d93025; }
+  .q-stem { flex: 1 1 100%; }
+  .q-head .tags { display: inline-flex; gap: 6px; align-items: center; }
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 1px 9px;
+    border-radius: 999px;
+    line-height: 1.7;
+  }
+  .tag-type { background: #eaf2fb; color: #2b6cb0; }
+  .tag-judge { background: #f3ecfb; color: #7c3aed; }
+  .tag-score { background: #f1f3f5; color: #6b7280; }
+
+  .stem-lines { margin: 6px 0 12px; font-size: 16px; font-weight: 500; color: #2d3748; }
+  .stem-lines p { margin: 2px 0; }
+
+  /* 选项 */
+  .opts { list-style: none; margin-top: 10px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 16px;
+    color: #4a5568;
+    transition: none;
+  }
+  .opt:last-child { margin-bottom: 0; }
+  .opt .txt { flex: 1; }
+
+  /* 单选圆点 */
+  .mark {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    position: relative;
+  }
+  .mark.radio {
+    border: 2px solid #c3cad4;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .mark.check {
+    border: 2px solid #c3cad4;
+    border-radius: 5px;
+    background: #fff;
+  }
+
+  /* 正确选项样式 */
+  .opt.correct {
+    background: #eef9f1;
+    border-color: #bfe5cb;
+    color: #1c4532;
+    font-weight: 500;
+  }
+  .opt.correct .mark.radio {
+    border-color: #18a058;
+    background: #fff;
+  }
+  .opt.correct .mark.radio::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #18a058;
+    transform: translate(-50%, -50%);
+  }
+  .opt.correct .mark.check {
+    border-color: #18a058;
+    background: #18a058;
+  }
+  .opt.correct .mark.check::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  /* 正确答案 / 解析 */
+  .ans {
+    margin-top: 14px;
+    background: #f5f7f6;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .ans-label {
+    color: #18a058;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .ans-label.ans-sub { color: #4b5563; }
+  .ans p + .ans-label { margin-top: 10px; }
+  .ans p {
+    font-size: 15px;
+    color: #2f3b33;
+    line-height: 1.75;
+    margin: 3px 0;
+  }
+  .cut-note {
+    margin-top: 12px;
+    color: #b45309;
+    font-size: 13.5px;
+    line-height: 1.6;
+    background: #fff8e6;
+    border: 1px dashed #ecc36a;
+    border-radius: 8px;
+    padding: 7px 12px;
+  }
+
+  .footer {
+    text-align: center;
+    color: #9aa5b1;
+    font-size: 13px;
+    margin-top: 28px;
+    letter-spacing: 2px;
+  }
+
+  /* 检索栏 */
+  .searchbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: blur(6px);
+    border: 1px solid #dbe3ec;
+    border-radius: 14px;
+    padding: 12px 14px 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(31, 45, 61, .10);
+  }
+  .sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sb-row input {
+    flex: 1 1 220px;
+    min-width: 0;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 15px;
+    border: 1px solid #c3cad4;
+    border-radius: 999px;
+    outline: none;
+    background: #f8fafc;
+    color: #1f2329;
+  }
+  .sb-row input:focus {
+    border-color: #18a058;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(24, 160, 88, .14);
+  }
+  .sb-count {
+    font-size: 13.5px;
+    color: #5b6673;
+    min-width: 68px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .sb-btn {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    color: #2c5282;
+    background: #eaf2fb;
+    border: 1px solid #cfe0f3;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sb-btn:hover { background: #dcebfa; }
+  .sb-btn:disabled { opacity: .45; cursor: default; }
+  .sb-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .sb-chip {
+    font-size: 12.5px;
+    color: #4a5568;
+    background: #f1f3f5;
+    border: 1px solid #e3e7ec;
+    border-radius: 999px;
+    padding: 2px 10px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .sb-chip:hover { background: #e6ebf1; color: #1f3a5f; }
+  mark.hl { background: #ffe58f; color: inherit; padding: 0 1px; border-radius: 2px; }
+  mark.hl.cur { background: #ff9f1c; color: #fff; }
+
+  @media (max-width: 600px) {
+    body { padding: 16px 10px 40px; }
+    .searchbar { padding: 10px 10px 8px; border-radius: 12px; }
+    .header { padding: 22px 20px 20px; border-radius: 12px; }
+    .header h1 { font-size: 21px; }
+    .q { padding: 18px 16px; border-radius: 12px; }
+    .q-head { font-size: 16.5px; }
+    .opt { font-size: 15px; padding: 9px 10px; gap: 9px; }
+    .stem-lines { font-size: 15px; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .searchbar { display: none; }
+    .header { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .q { box-shadow: none; border-color: #ddd; break-inside: avoid; }
+    .opt.correct, .ans { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .q { scroll-margin-top: 138px; }
+  .q.hide { display: none; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; align-items: center; }
+  .filters .flabel { font-size: 12.5px; color: #7b8794; margin-right: 2px; }
+  .fbtn {
+    font-size: 12.5px; color: #4a5568; background: #f1f3f5; border: 1px solid #e3e7ec;
+    border-radius: 999px; padding: 2px 11px; cursor: pointer; white-space: nowrap;
+  }
+  .fbtn:hover { background: #e6ebf1; color: #1f3a5f; }
+  .fbtn.active { background: #1f3a5f; border-color: #1f3a5f; color: #fff; }
+  .idx { margin-top: 8px; border-top: 1px dashed #e3e7ec; padding-top: 7px; }
+  .idx summary { cursor: pointer; font-size: 13px; color: #2c5282; user-select: none; }
+  .idx-grid {
+    margin-top: 7px; max-height: 230px; overflow: auto; display: flex; flex-direction: column; gap: 2px;
+    padding-right: 4px;
+  }
+  .idx-item {
+    font-size: 12.5px; color: #4a5568; text-decoration: none; padding: 2px 6px; border-radius: 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .idx-item:hover { background: #eef3f9; color: #1f3a5f; }
+  .idx-item b { color: #d93025; margin-right: 4px; }
+  .idx-item .idx-type { color: #8a94a0; margin-left: 5px; font-size: 11.5px; }
+  .idx-item.hide { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="searchbar" id="searchbar">
+    <div class="sb-row">
+      <input id="searchInput" type="search" placeholder="输入关键词，检索题干、选项与答案解析…" autocomplete="off" aria-label="关键词检索">
+      <span class="sb-count" id="searchCount">0 / 0</span>
+      <button type="button" class="sb-btn" id="searchPrev" disabled>上一个</button>
+      <button type="button" class="sb-btn" id="searchNext" disabled>下一个</button>
+      <button type="button" class="sb-btn" id="searchClear">清空</button>
+    </div>
+    <div class="filters" id="filterBar">
+      <span class="flabel">题型：</span>
+      <button type="button" class="fbtn active" data-filter="全部">全部 144</button>
+      <button type="button" class="fbtn" data-filter="单选">单选 42</button>
+      <button type="button" class="fbtn" data-filter="多选">多选 57</button>
+      <button type="button" class="fbtn" data-filter="判断">判断 45</button>
+    </div>
+    <details class="idx" id="idxBox">
+      <summary>题目索引（共 144 题，点击题号直达）</summary>
+      <div class="idx-grid">
+      <a class="idx-item" href="#q-1" data-type="单选"><b>1.</b>以下描述SMKX的特色优势，不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-2" data-type="单选"><b>2.</b>关于HS采集的视频，下列说法不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-3" data-type="单选"><b>3.</b>以下哪个不属于BK自组网三大应用场景：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-4" data-type="单选"><b>4.</b>私有云部署的BK通信系统可不做等保测评，但下面哪一点不适合用来作为理…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-5" data-type="单选"><b>5.</b>下列关于海外版的说法，不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-6" data-type="单选"><b>6.</b>如果客户问：***竞品已经成为平台型产品，而BK却只在于通信？下面哪…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-7" data-type="单选"><b>7.</b>对于购买HS产品的客户，交付时针对其系统环境通常需要预备安装包支持，…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-8" data-type="单选"><b>8.</b>向客户提醒公司物卡使用注意事项时，下面的描述哪个不正确？<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-9" data-type="单选"><b>9.</b>关于KX能做什么，下列说法不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-10" data-type="单选"><b>10.</b>两个人属于不同的国家、不同的组织、不同的服务器，利用BK通信系统交流…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-11" data-type="单选"><b>11.</b>系统是怎么做加密的？<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-12" data-type="单选"><b>12.</b>BK通信系统服务器不容易被侵入、被攻击的原因有：（1）自身有防护：端…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-13" data-type="单选"><b>13.</b>BK通信系统在境外应用情况是：可在任何有网络的地方使用，当然适用于境…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-14" data-type="单选"><b>14.</b>当客户询问服务器与账号数的对应关系时，可以说：目前2U机架式服务器的…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-15" data-type="多选"><b>15.</b>以下对SMKX的主要功能的描述哪些是正确的：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-16" data-type="多选"><b>16.</b>关于MF国际版，下面哪些说法是正确的？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-17" data-type="多选"><b>17.</b>MF的密主具有的特权包括：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-18" data-type="多选"><b>18.</b>针对特殊应用场景，应对MF用户开展必要的安全教育，以预防使用不当或意…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-19" data-type="多选"><b>19.</b>以与KX相比，SMKX有哪些特色功能：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-20" data-type="多选"><b>20.</b>关于MF网络的说法，下面哪些是正确的？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-21" data-type="多选"><b>21.</b>关于自组网设备防水，哪些说法正确？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-22" data-type="多选"><b>22.</b>下列关于KX和HS的共享实时位置功能说明，正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-23" data-type="多选"><b>23.</b>管理平台的部分操作，可能会导致终端用户无法登录使用，这些操作包括：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-24" data-type="多选"><b>24.</b>下列关于虚拟号的使用场景和特色优势描述，正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-25" data-type="多选"><b>25.</b>介绍自组网（卫星）通信解决方案时，以下哪些是自组网（卫星）通信现状？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-26" data-type="多选"><b>26.</b>以下BK通信产品特点的描述，正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-27" data-type="多选"><b>27.</b>下列关于“T+”算法特色优势描述正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-28" data-type="多选"><b>28.</b>针对我司产品招标采购，关于“竞争性谈判”与“竞争性磋商”的分析哪些是…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-29" data-type="多选"><b>29.</b>ZX采用“年度服务费”方式，以覆盖长期持续投入的成本，并确保用户能享…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-30" data-type="多选"><b>30.</b>如果客户问：企业或个人使用了JMMF，聊天内容就无法被监管了，国家相…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-31" data-type="判断"><b>31.</b>“盾图”可以被发送人在任意时间内撤回，且撤回后在页面上没有提示记录<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-32" data-type="判断"><b>32.</b>MF、工控MD都有Type-C供电<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-33" data-type="判断"><b>33.</b>SMKX如发送重要消息可使用戳一戳功能，对方聊天窗口立即弹出，实现消…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-34" data-type="判断"><b>34.</b>“T+”最高支持隐藏500KB的文件。<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-35" data-type="判断"><b>35.</b>MF虚拟账号由 4～8 位“字母或数字”构成，设置时应使用“字母与数…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-36" data-type="判断"><b>36.</b>视频采集加密回传HS的设备账号授权涉及设备适配，有相当工作量。HS默…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-37" data-type="判断"><b>37.</b>向客户讲解APP下载时，注意：我司APP应用的下载，除了手机内置应用…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-38" data-type="判断"><b>38.</b>“密主”是用户也是超级管理员，密主可远程一键禁用用户账号、远程销毁对…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-39" data-type="判断"><b>39.</b>如非设备因素，密主重置主机后或虚拟号密主忘记密码的，需我司提供系统恢…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-40" data-type="判断"><b>40.</b>向客户发送“产品使用规范”、与客户交流时，不要用“系统可传输非密消息…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-41" data-type="判断"><b>41.</b>军队、保密等客户如提到“安司密信”、“信源密信”时，可以适当说明，根…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-42" data-type="判断"><b>42.</b>“T+”的信息隐写是利用图像变换后的冗余空间来存储信息，载体图的尺寸…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-43" data-type="单选"><b>43.</b>BK通信系统是怎样进行身份认证的？答：（1）（___）（2）手机号账…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-44" data-type="单选"><b>44.</b>下列关于“指挥标记”的说法，哪个不正确：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-45" data-type="单选"><b>45.</b>针对有跨境业务的单位（如国企），可说明BK产品对比他们现有的全员办公…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-46" data-type="单选"><b>46.</b>新HS、HX、KX的软件定位功能正常，如果出现定位偏差特别大的问题，…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-47" data-type="单选"><b>47.</b>我司产品的内置阅读技术可不依赖第三方应用查看多种常用文档格式，处理过…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-48" data-type="单选"><b>48.</b>关于企业或政府机构是否可以使用KX，说法错误的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-49" data-type="单选"><b>49.</b>关于BK通信系统进入信创目录问题，下列描述不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-50" data-type="单选"><b>50.</b>关于BK通信系统后台的通知公告功能，以下说法哪项说法有误：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-51" data-type="单选"><b>51.</b>向客户说明“YDMF”三步激活系统，下面哪项操作不属这三步？<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-52" data-type="单选"><b>52.</b>每台MF都有1个主人（称为“密主”），首个注册并登录的人将成为“密主…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-53" data-type="单选"><b>53.</b>BK通信系统卸载再安装或换一部手机，关于本地数据能否保留同步。下面说…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-54" data-type="单选"><b>54.</b>管理者分发客户端验证图片（或用户账号），不会被其他人冒用，系统有多重…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-55" data-type="多选"><b>55.</b>下面关于我司开发接入的智能眼镜的能力，哪些是正确的：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-56" data-type="多选"><b>56.</b>下面的APP，哪些能与CC互通：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-57" data-type="多选"><b>57.</b>“KX”在军队的应用场景可包括：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-58" data-type="多选"><b>58.</b>以下对视频指挥各组成部分描述正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-59" data-type="多选"><b>59.</b>BK通信系统安卓版要在境外使用时，为了让其能接收到消息推送，建议采取…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-60" data-type="多选"><b>60.</b>现有的文档分享方式有很大的安全风险，安全文档可有效解决这些风险：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-61" data-type="多选"><b>61.</b>客户如果问：利用Diffie-Hellman的原理进行密钥交换时是否…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-62" data-type="多选"><b>62.</b>BK通信系统的客户端之间的通信是通过服务器转发的，并且可以确保信息不…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-63" data-type="多选"><b>63.</b>BK通信系统能真正做到“大隐隐于市”，这是由于：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-64" data-type="多选"><b>64.</b>销售中心应对用户小众品牌手机推送问题时，需要解释和注意的事项包括：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-65" data-type="多选"><b>65.</b>下面哪些属于MF的使用场景：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-66" data-type="判断"><b>66.</b>MF通电通网激活后，首个注册登录该MF的用户成为“密主”，对MF拥有…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-67" data-type="判断"><b>67.</b>面向C端客户时，可以这样介绍MF密主专有的功能：“密主”是用户也是超…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-68" data-type="判断"><b>68.</b>MF，好比“私家商务车”，可供小单位或小群体的商务通勤，即插即用、便…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-69" data-type="判断"><b>69.</b>在HS中，当发起音视频指挥后，地图模式自动切换为指挥模式，用户也可以…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-70" data-type="判断"><b>70.</b>SMKX，好比“有轨列车”，只能在单位内网运行，头等舱、一等舱、二等…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-71" data-type="判断"><b>71.</b>新版本的安全文档创建时，上传文件的上限会与其他文件收发功能保持一致，…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-72" data-type="判断"><b>72.</b>HX发起指挥的记录默认对上级指挥员可见，即使上级指挥员未参与指挥。发…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-73" data-type="判断"><b>73.</b>ZX，好比“改装防弹车”，可根据用户需求伪装成不同的车辆，外观与正常…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-74" data-type="判断"><b>74.</b>卫星、自组网通信，当没有网络时，搭建的临时道路，让车辆（通信工具）可…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-75" data-type="判断"><b>75.</b>HS的行动、通信、指挥、设备账号都支持使用昵称、账号、首字母、拼音以…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-76" data-type="判断"><b>76.</b>BK通信系统加密后的数据包仍然是正常的普通数据包格式，而这种格式的数…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-77" data-type="单选"><b>77.</b>KX具有识别敏感信息并进行相应处理的保密管理措施，但以下描述与该措施…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-78" data-type="单选"><b>78.</b>BK通信系统可满足政务、军队、企业客户的日常安全通信需求。BK通信系…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-79" data-type="单选"><b>79.</b>若有客户员工互相发不合规的内容，想找我们公司破解，提取互发内容，我们…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-80" data-type="单选"><b>80.</b>BK通信系统服务器是否保存用户的通话内容？回答正确的是：（1）服务器…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-81" data-type="多选"><b>81.</b>关于BK通信系统如何保障终端数据安全，下列说法正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-82" data-type="多选"><b>82.</b>以下关于实时位置共享功能和群对讲的功能，描述正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-83" data-type="多选"><b>83.</b>关于HS、HX的指挥记录，下列说法正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-84" data-type="多选"><b>84.</b>MF在管理方面有哪些技术特点？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-85" data-type="多选"><b>85.</b>关于内部人员能否与勾连人员使用BK通信系统来通信、用BK通信系统泄密…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-86" data-type="多选"><b>86.</b>如何证明服务器不存通信数据？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-87" data-type="多选"><b>87.</b>客户问：BK通信系统APP安装时获取用户手机这么多权限，是否会监听我…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-88" data-type="多选"><b>88.</b>客户问：如果服务器不保存数据，监管部门查不了通信内容，这样是否合法合…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-89" data-type="判断"><b>89.</b>SMKX不仅支持PC端，也可以支持PAD和手机端（需定制）<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-90" data-type="判断"><b>90.</b>在HS中，上级指挥员可以看到下级指挥的指挥记录基础信息<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-91" data-type="判断"><b>91.</b>《网络安全法》第二十四条规定“网络运营者为用户办理网络接入、域名注册…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-92" data-type="判断"><b>92.</b>BK通信系统是私有部署、数据包无特征、且高强度加密，没有人能知道谁在…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-93" data-type="判断"><b>93.</b>“T+”用到了多种国密算法组合，起到最大作用的是非对称密码。因此，“…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-94" data-type="单选"><b>94.</b>如果客户询问智能眼镜的定价，下面说法不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-95" data-type="单选"><b>95.</b>以下哪个不属于KX的工作群管理功能：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-96" data-type="单选"><b>96.</b>以下对工作秘密移动安全通信KX的手机数据保护机制描述，不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-97" data-type="单选"><b>97.</b>两个人属于不同的国家、不同的组织，利用BK通信系统交流的方式有：（1…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-98" data-type="多选"><b>98.</b>下列对KX协同办公描述正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-99" data-type="多选"><b>99.</b>下列哪些对SH一体机的描述是正确的：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-100" data-type="多选"><b>100.</b>对QY加密通信指挥，下列描述哪些是正确的：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-101" data-type="多选"><b>101.</b>在展会等场合，需要较短的时间介绍好产品，着重说明哪些问题<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-102" data-type="多选"><b>102.</b>MF的服务端/设备安全体现在：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-103" data-type="多选"><b>103.</b>管理平台是不是只有管理员可登录？管理者有哪些权限？不能做什么？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-104" data-type="判断"><b>104.</b>当在KX管理后台配置了相关账号可使用HX后，对应的KX登录对应的视频…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-105" data-type="判断"><b>105.</b>目前KX设置发送“工作秘密”时，支持发送的消息是：文字、图片、文件、…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-106" data-type="判断"><b>106.</b>KX的自研图文识别，可提取文件中文字，仅留存本地，避免上传到云端第三…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-107" data-type="判断"><b>107.</b>工作秘密消息可全程防外泄，包括禁止复制，允许在系统内转发；下载后仍保…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-108" data-type="判断"><b>108.</b>对比BK通信系统是私有化部署的专用通信系统，微信由于用户多可以“大隐…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-109" data-type="判断"><b>109.</b>加密MF公司系MF设备与软件的生产者，由MF公司直接提供相关网络运营…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-110" data-type="判断"><b>110.</b>正常情况下，MF或MD支持全球90%以上国家或地区手机号注册登录，但…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-111" data-type="单选"><b>111.</b>“T+”图片万一被截获，也无法通过分析解析出里面的内容，因为：一是“…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-112" data-type="单选"><b>112.</b>BK通信系统可发送加密的即焚消息包括了阅后即焚（文本/图片）和听后即…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-113" data-type="单选"><b>113.</b>在描述我司产品与蓝信对比的优势时，下面哪个说法不正确：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-114" data-type="单选"><b>114.</b>以下关于公司产品应用方案的描述，不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-115" data-type="多选"><b>115.</b>关于BK通信系统如何保护服务器安全，下列说法正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-116" data-type="多选"><b>116.</b>安全文档不在服务器，在本地如何管控？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-117" data-type="多选"><b>117.</b>近年来微信泄密严重，导致相关领导干部被问责，军队保密手机应用范围和应…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-118" data-type="多选"><b>118.</b>SH一体机的“一体”主要体现为下几点：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-119" data-type="多选"><b>119.</b>“KX内置VPN隧道”加密技术的几大特点是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-120" data-type="多选"><b>120.</b>下面关于北卡产品资质壁垒的说法，正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-121" data-type="多选"><b>121.</b>关于耳机摄像头下列说法正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-122" data-type="判断"><b>122.</b>我司是一家安全通信指挥装备制造商。不是纯软件公司，而是软硬件集成公司…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-123" data-type="单选"><b>123.</b>你们的产品已经是消息加密了，为什么还要使用“T+”等技术？答：“T+…<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-124" data-type="单选"><b>124.</b>BK通信系统服务端不能由客户自行安装，以下原因描述不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-125" data-type="单选"><b>125.</b>客户的系统为100个账号时，通常网络带宽需求的参考配置为：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-126" data-type="单选"><b>126.</b>关于BH的优势，下列说法不正确的是：<span class="idx-type">[单选]</span></a>
+      <a class="idx-item" href="#q-127" data-type="多选"><b>127.</b>MD核心技术包括：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-128" data-type="多选"><b>128.</b>以下对YZBH的描述，正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-129" data-type="多选"><b>129.</b>关于BH终端版与专业版的不同，下列描述正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-130" data-type="多选"><b>130.</b>以下对虎视指挥端新特性描述正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-131" data-type="多选"><b>131.</b>以下对SH系统的描述，哪些是正确的：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-132" data-type="多选"><b>132.</b>以下哪些属于海外应用的能力：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-133" data-type="判断"><b>133.</b>BK通信系统只卖给官方机构、合法经营的商业机构。内部泄密（或违法行为…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-134" data-type="判断"><b>134.</b>采用云服务器部署BK通信系统，由于是在云服务器上，无法保证密钥管理的…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-135" data-type="判断"><b>135.</b>“KX”是党政部门专用的“移动加密即时通信系统”，犹如私有版的加密微…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-136" data-type="判断"><b>136.</b>《网络安全法》第四十七条规定“发现法律、行政法规禁止发布或者传输的信…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-137" data-type="判断"><b>137.</b>办理设备正常试用时，任何客户都必须有《产品试用约定书》，否则就不能交…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-138" data-type="判断"><b>138.</b>由于BH所使用的设备是标准品，配置、授权后，各用户之间的设备的可以混…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-139" data-type="判断"><b>139.</b>KX新的自研VPN隧道加密技术，无需用户额外手动安装配置，并且消除了…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-140" data-type="判断"><b>140.</b>KX的VPN隧道部署需要进行额外的配置，以及可能需要申请独立的服务器…<span class="idx-type">[判断]</span></a>
+      <a class="idx-item" href="#q-141" data-type="多选"><b>141.</b>蓝信等平台类通信产品与BK通信系统相比，存在哪些安全隐患？<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-142" data-type="多选"><b>142.</b>以下哪些是竞品(*钉、*密信、*信、信*豆等平台级或系统级产品）存在…<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-143" data-type="多选"><b>143.</b>关于BK通信系统如何保护通信安全，下列说法正确的是：<span class="idx-type">[多选]</span></a>
+      <a class="idx-item" href="#q-144" data-type="判断"><b>144.</b>HS视频指挥时，各指挥员可自行选择主画面；但只有发起指挥的指挥员才能…<span class="idx-type">[判断]</span></a>
+      </div>
+    </details>
+  </div>
+
+  <div class="header">
+    <h1>产品线上考核题库</h1>
+    <div class="meta">
+      <span>共 <b>144</b> 题</span>
+      <span>单选 <b>42</b></span>
+      <span>多选 <b>57</b></span>
+      <span>判断 <b>45</b></span>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <div class="q" id="q-1" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 1.</span>
+      <span class="q-stem">以下描述SMKX的特色优势，不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、全面信创适配：银河麒麟、飞腾、龙芯中科、兆芯、海光、人大金仓、达梦等国产软硬件</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、系统稳定可靠：多年广大客户的实战应用，打造出高度稳定、安全、可靠的系统，保障业务稳定与数据安全</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、产品便捷好用：拥有丰富的功能与美观的界面，可支持用户高效、便捷的涉密通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、专业服务支撑：BK快速的系统运维与服务团队，可随时响应客户的需求，确保优质服务</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">E、权威资质背书：首批获得SM即时通信与国密认证的证书，彰显业界高度认可</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：见陈总发的SMKX-20250214.PPT。E选项的后一个证书，应为军C认证证书】</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="q" id="q-2" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 2.</span>
+      <span class="q-stem">关于HS采集的视频，下列说法不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、HS采集是直接将终端的视频流接入用户的HS指挥平台，不会经过厂家云平台中转，故不会留存于厂家云平台</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、我司提供的HS视频指挥系统，带有录制功能，当用户需要保存采集的视频画面时，开启该功能，相关的视频将加密存储在系统服务器上</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、只有指挥员可以下载查看与管理这些视频</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、管理员可以为录制视频设置有效期和存储空间上限</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：只有发起录制的指挥员可以下载查看与管理这些视频；见20241011周总发- 自组网问题清单】</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="q" id="q-3" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 3.</span>
+      <span class="q-stem">以下哪个不属于BK自组网三大应用场景：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、城市专网安全通信</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">B、境外行动通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、野外机动通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、海上协同通信</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：自组网目前主要是在境内使用】</p>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="q" id="q-4" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 4.</span>
+      <span class="q-stem">私有云部署的BK通信系统可不做等保测评，但下面哪一点不适合用来作为理由：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、根据相关法规，对于党政部门、央国企及事业单位，通常面向广大群众提供服务的网络平台、在自有机房部署的重要信息系统等，如：政府网站、某政通等，需要做等保测评</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、因BK通信系统系私有化部署，只有白名单授权的单位人员才可加入系统进行通联，不面向公众提供服务，且数据高强度加密，安全风险极低</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、使用云服务器私有化部署的BK通信系统，相关部门（公安、网信等）无论进行何种网络扫描，均无法知悉有该系统</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、党政机关与央国企业，其机房与IP地址已被境外机构长期跟踪，若使用云服务器部署，由于不在原机房且采用新IP地址，不易被境外机构跟踪，可更好保障境外用户身份的隐蔽性</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：关于客户若干常见问题及答复-20240712】</p>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="q" id="q-5" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 5.</span>
+      <span class="q-stem">下列关于海外版的说法，不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、BKMX与海外版是两款独立的不同应用</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、海外版主要面向境外使用，仅支持谷歌推送</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、海外版有默认服务器，无需添加服务器，方便用户登陆</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、可扫描“下载二维码”下载安装海外版，但二维码不可用管理平台生成，需向支持部领取</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">E、Android端BKMX、iOS端BKMX、Android端海外版三者支持协议和消息互通，可以直接互发消息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">F、支持英语和繁体字两种语言，方便用户交流</span></li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <div class="q" id="q-6" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 6.</span>
+      <span class="q-stem">如果客户问：***竞品已经成为平台型产品，而BK却只在于通信？下面哪个不适合用来回答这个问题：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、首先，您的需求是什么？是需要公交车？中巴车？还是防弹车？</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、BK通信是“真加密”“真安全”“真好用”，且功能具有针对性</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、BK通信在军队、国动体系有众多应用案例，安全性得到广泛认可</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、BK通信是“屠龙剑”，而不是“百宝箱”</span></li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <div class="q" id="q-7" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 7.</span>
+      <span class="q-stem">对于购买HS产品的客户，交付时针对其系统环境通常需要预备安装包支持，下面说法不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、提前告知，由于客户主机系统的原因，可能需要额外的.NET安装包，以及系统底层安装包</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、预备交付给客户的安装包，可以采用光盘、百度云盘（带提取码）或公司提供的下载链接等方式</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、也可以告知客户几个权威的安装包下载网站，以便客户根据主机情况选择安装</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、安装包由支持部准备，由销售对接客户并交付</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：2024年3月4日例会要求】</p>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="q" id="q-8" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 8.</span>
+      <span class="q-stem">向客户提醒公司物卡使用注意事项时，下面的描述哪个不正确？</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、我司物卡仅限用在“MF/MD”主机，提供CC网络支持服务，无法用于其他设备（包括手机等）</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、物卡具有设备绑定特性，首次插入某个MF或MD主机联网后，即与其绑定</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、绑定后，在用于其他MF或MD主机前，应在原设备上解绑后再用于新“MF/MD”主机</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、绑定后，若物卡用到其他设备（包括MF或MD）上，将会被冻结，导致无法再用于原设备，需向我司反馈，向运营商申请解除冻结</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：2024年2月1日，销售中心大群经讨论后周总发布的统一对外说法】</p>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="q" id="q-9" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 9.</span>
+      <span class="q-stem">关于KX能做什么，下列说法不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、用于党政机关日常工作通联，可发送加密文件、文字、语音、图片等</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、具有通知公告、安全文档、文件签批、加密电话、视频会议等功能，保障政令畅通、决策高效传达</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、PC端可传输国家秘密</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、手机端的数据加密与防截屏功能，可确保敏感工作信息不外泄</span></li>
+    </ul>
+  </div>
+
+  <!-- 10 -->
+  <div class="q" id="q-10" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 10.</span>
+      <span class="q-stem">两个人属于不同的国家、不同的组织、不同的服务器，利用BK通信系统交流的方式有：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、不同国家、不同的组织，只要是连接到同一台服务器，可互相加好友，都能通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、不同国家、不同的组织，连接到不同的服务器上，也可互相加好友，实现通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、不同国家、不同的组织，由双方管理员连接服务器，可以互相加好友，实现通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、不同国家、不同的组织，借助另一台公共服务器转发，可加好友实现通信</span></li>
+    </ul>
+  </div>
+
+  <!-- 11 -->
+  <div class="q" id="q-11" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 11.</span>
+      <span class="q-stem">系统是怎么做加密的？</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、会话密钥是由通信双方协商产生，一话一密，任何第三方都没有密钥，破解不了通信内容</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、用户通过验证登录后，获取私钥用于加密</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、会话密钥由服务器集中分发，并定期更新</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、会话密钥由通信双方、服务器协商产生，一话一密，其他第三方都没有密钥</span></li>
+    </ul>
+  </div>
+
+  <!-- 12 -->
+  <div class="q" id="q-12" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 12.</span>
+      <span class="q-stem">BK通信系统服务器不容易被侵入、被攻击的原因有：（1）自身有防护：端口有严格限制，采用WAF对连接进行验证，可过滤绝大多数攻击（2）系统有加固：结合传输数据加密保护，进一步增强抗攻击能力（3）（___）此外，BK通信系统服务器可进行NAT设置，可部署于单位网络安全区内，进一步增强安全性</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、端口可变化：私有化部署，系统端口可自动切换，避免被跟踪</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">B、避免被跟踪：私有化部署，变换IP地址方便，避免被跟踪</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、外围有保障：系统依托第三方设备增强防护能力</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、外网禁登录：登录服务器的操作仅限制在内网</span></li>
+    </ul>
+  </div>
+
+  <!-- 13 -->
+  <div class="q" id="q-13" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 13.</span>
+      <span class="q-stem">BK通信系统在境外应用情况是：可在任何有网络的地方使用，当然适用于境外安全通信；___（___）；BK通信系统可在境外安全下载和验证身份，使用后卸载，便于安全通关</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、但BK通信系统目前还没有在境外使用</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">B、BK通信系统已在需要境外通信的机构（如相关单位的驻外机构等）使用</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、BK通信系统在境外使用前，必须先在境内下载软件</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、BK通信系统在境外通常只使用iOS版本</span></li>
+    </ul>
+  </div>
+
+  <!-- 14 -->
+  <div class="q" id="q-14" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 14.</span>
+      <span class="q-stem">当客户询问服务器与账号数的对应关系时，可以说：目前2U机架式服务器的标准参考配置（如：CPU16核、内存64G），因为所有服务都集成到单台服务器，且考虑到音视频是高频使用的并发操作，建议单台服务器用于（　）个账号，具体还要请工程师根据实际功能、网络环境等因素评估</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、100</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、200</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、300</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、500</span></li>
+    </ul>
+  </div>
+
+  <!-- 15 -->
+  <div class="q" id="q-15" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 15.</span>
+      <span class="q-stem">以下对SMKX的主要功能的描述哪些是正确的：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、系统与用户密级配置。管理员需对用户进行密级设置，共五级：绝密、机密、秘密、内部、公开</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">B、即时通信与加密视频会议。加密即时通信支持大文件（&lt;3G）、文件夹数据加密传输，可在指定时间发送或周期性提醒等消息（文字、图片等），最长可设定90天</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、用户状态与消息反馈。用户头像右上角“绿、黄、蓝、红色”，分别表示用户“在线、忙碌、会议中、离开”四种在线状态；若为“灰色”，表示“离线未登录”。根据用户查阅情况，系统自动标识信息为“已读/未读”状态</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、群组与消息密级管理。群主可设置群密级，群内所发送的消息不得高于设定的群密级；用户可设置所发消息的密级（不高于群密级），防止高密低流；群主/群管理员可随时删除群里不当消息</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250425，陈总发涉密KXPPT；大文件支持&lt;5G，用户设置所发密级是不高于自身的密级】</p>
+    </div>
+  </div>
+
+  <!-- 16 -->
+  <div class="q" id="q-16" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 16.</span>
+      <span class="q-stem">关于MF国际版，下面哪些说法是正确的？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、由于当前境内外网络和使用环境差异大，考虑到通信服务在推送、地图等方面可能存在无法兼顾的情况，MF推出了“国际版”</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、国际版APP仅有安卓端，IOS版本APP可全球通用</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、国际版APP与境内版APP可接入同一台MF主机，可以互相通信</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、境内版APP与国际版APP可以同时安装在一部手机上；国际版APP可使用谷歌地图和谷歌推送（手机需具备谷歌框架，境外手机即可），在谷歌市场上架</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250425，周总在销售中心群提示】</p>
+    </div>
+  </div>
+
+  <!-- 17 -->
+  <div class="q" id="q-17" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 17.</span>
+      <span class="q-stem">MF的密主具有的特权包括：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、邀请好友，可“发送邀请消息、或分享二维码”</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、开启和关闭“允许注册”</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、可禁用和删除成员</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、可对成员执行“远程销毁”，销毁该账号客户端所有数据</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、可在单聊/群聊会话中，不限时擦除消息</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">F、可对主机进行固件升级</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">G、可设置语音播报，控制主机上的状态提醒语音</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">H、可一键重置主机，恢复原始出厂状态</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250516，销售中心群发布，JMMF使用手册密主版，结合近期例会介绍各型主机功能】</p>
+      <p>【20250903修改说明、解读：根据202508陈总的要求，取消C型的远程销毁对方聊天记录功能，因此选项D，不合适了】</p>
+    </div>
+  </div>
+
+  <!-- 18 -->
+  <div class="q" id="q-18" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 18.</span>
+      <span class="q-stem">针对特殊应用场景，应对MF用户开展必要的安全教育，以预防使用不当或意外事件，造成额外风险或信息泄露。以下注意事项适用各型MF的有：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、敏感信息多用阅后即焚或盾图，必要时阅后即焚可加上口令</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、养成定期删除敏感信息习惯</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、密主及时擦除用户敏感信息、销毁不当数据</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、APP开启，可使用手势密码或生物特征（人脸或指纹）</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250516，销售中心群发布，JMMF使用手册，结合了用户版和密主版的安全教育】</p>
+      <p>【20250903修改说明、解读：根据202508陈总的要求，取消C型的远程销毁对方聊天记录功能，因此选项C不合适了】</p>
+    </div>
+  </div>
+
+  <!-- 19 -->
+  <div class="q" id="q-19" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 19.</span>
+      <span class="q-stem">以与KX相比，SMKX有哪些特色功能：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、系统与用户密级配置</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、群组与消息密级管理</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、用户状态显示，如用户头像右上角“绿、黄、蓝、红色”，分别表示用户“在线、忙碌、会议中、离开”四种在线状态；若为“灰色”，表示“离线未登录”</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、保存在云盘的文档，可对人员设置下载、查阅权限</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、支持文档在线编辑、多人协作，实时保存与多端同步更新，提高办公协作效率</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">F、数据多维保护，如增强阅后即焚，远程数据销毁，用户端界面有账号水印</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">G、管理后台可设置一、二级敏感词库，如果用户发送的文字或图片上的内容包含敏感词，客户端将提醒消息中含有敏感词</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">H、设立“系统管理员、安全保密员和安全审计员”保密管理角色，三者相互独立，互相制约</span></li>
+    </ul>
+  </div>
+
+  <!-- 20 -->
+  <div class="q" id="q-20" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 20.</span>
+      <span class="q-stem">关于MF网络的说法，下面哪些是正确的？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、虽然MF主机已配备SIM卡，但可能因为客户主机放置的位置5G网络信号不好，造成网络的不稳定性，建议客户更换地方放置主机</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、网络稳定与网速极为重要，建议客户使用有线连接</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、由于主机所配备的SIM卡只能在境内使用，放到境外时，建议使用境外的有线网络</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、如果境外移动网络好，客户也可使用自备的境外SIM卡，但通常不推荐，因为境外5G网络通常不如国内</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：见陈总20241012发- MF服务手册PPT】</p>
+    </div>
+  </div>
+
+  <!-- 21 -->
+  <div class="q" id="q-21" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 21.</span>
+      <span class="q-stem">关于自组网设备防水，哪些说法正确？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、固定站具备IP68的防水等级</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、背负台、手持台因扩展接口较多，防水性能较差</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、手持台体积较小，可放置于背包内，只需外置天线，以达到防水效果</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、背负台及手持台体积较小，可放置于背包内，只需外置天线，以达到防水效果</span></li>
+    </ul>
+  </div>
+
+  <!-- 22 -->
+  <div class="q" id="q-22" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 22.</span>
+      <span class="q-stem">下列关于KX和HS的共享实时位置功能说明，正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">指挥员发起视频指挥，并勾选“允许成员查看他人位置”，终端入会时，终端不需开启“上传实时位置”，指挥端在地图上也能看到终端位置</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、未发起视频指挥时，指挥端在地图上如需查看终端位置，终端需开启“上传实时位置”</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、终端只要不加入视频指挥，指挥端地图都看不到终端位置</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、如需在指挥端地图显示更精准的位置，终端就要开启“高频定位”</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、KX群内的终端“共享实时位置”功能，即使打开“高频定位”设置，也不会更精确</span></li>
+    </ul>
+  </div>
+
+  <!-- 23 -->
+  <div class="q" id="q-23" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 23.</span>
+      <span class="q-stem">管理平台的部分操作，可能会导致终端用户无法登录使用，这些操作包括：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、“非好友聊天”功能开启/关闭，用户将被下线，需重新登陆</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、“登录终端限制”，若限制某类型设备（Windows/Android/iOS）不可登录，该设备账号将被强制退出，后续不可使用该设备登录</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、“安装包管理”，若上传安装包时选择“强制更新”，用户若不更新就无法使用</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、“服务器配置”，若更改公网IP，用户会被强制退出，需重新生成服务器二维码、添加服务器进行登录，且单位ID失效</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、“远程数据销毁”，用户账号会被退出登录并销毁所有本地数据</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">F、“禁用”、“删除”账号，用户账号会被退出登录</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【跨部门信息同步群-支持部-20240830】</p>
+    </div>
+  </div>
+
+  <!-- 24 -->
+  <div class="q" id="q-24" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 24.</span>
+      <span class="q-stem">下列关于虚拟号的使用场景和特色优势描述，正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、需要与外部或敏感人员通联时，建议使用虚拟号</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、虚拟号可确保用户身份的隐蔽性，因属于非常规账号，不在组织架构里，可避免外部人员与单位其他人员随意通联</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、当与其通联结束后，可通过管理平台或手机的超级功能快速删除该虚拟账号</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、用户每次登录虚拟号都通过管理平台或手机的超级功能授权，进一步增强身份可靠性</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：关于客户若干常见问题及答复-20240712。但D是错的，那样太麻烦了】</p>
+    </div>
+  </div>
+
+  <!-- 25 -->
+  <div class="q" id="q-25" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 25.</span>
+      <span class="q-stem">介绍自组网（卫星）通信解决方案时，以下哪些是自组网（卫星）通信现状？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、自组网与卫星链路弱加密、或无加密，通信数据风险高</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、自组网自带的通信功能相对较简单</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、卫星天线设备笨重、操作不便捷、对星慢</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、离线地图服务能力弱，无法支撑高效指挥</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、与应用系统的融合不足，稳定性与便捷性差</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250311修改说明：现在通常与自组网一起说，所以连题干，题支一起修改】</p>
+    </div>
+  </div>
+
+  <!-- 26 -->
+  <div class="q" id="q-26" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 26.</span>
+      <span class="q-stem">以下BK通信产品特点的描述，正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、特安全：所有数据应用双层加密，音视频实现“帧加密”，无法监听；端到端动态生成会话密钥，真正实现“一话一密”；拥有业界唯一资质大满贯，多次安全打靶均获第一</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、特好用：产品形态“可软可硬”，用户操作便捷；不同版本功能丰富且实用，紧扣行业应用场景；结合“HS”平台，实现快速全球视频指挥</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、特迅捷：2-10分钟即可完成系统部署（MD、ZX）；手机端账号管理超迅捷（如超级功能）；视频会议及指挥功能一键化</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、特兼容：终端支持多类型平台环境，服务端可适配各种信创操作系统，更有工作台可拓展其他应用</span></li>
+    </ul>
+  </div>
+
+  <!-- 27 -->
+  <div class="q" id="q-27" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 27.</span>
+      <span class="q-stem">下列关于“T+”算法特色优势描述正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark check"></span><span class="txt">A、高"嵌入率"：在确保隐秘肉眼不可见情形下，有较高的“嵌入率”，平均达到载体图大小的5%</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、抗攻击：算法可以躲过常见隐写扫描工具的分析</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、安全性：敏感信息仅有特定接收方才可提取与解密</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、鲁棒性：经微信、QQ等常见第三方平台转发，误码率低于0.01%，隐藏信息仍可提取</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、多用途：可隐藏文字、音频、图片等，还可用于多因子用户身份认证及通信平台的连接</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">F、便捷性：与专用的安全通信工具无缝结合，实现一键化操作，便捷灵活</span></li>
+    </ul>
+  </div>
+
+  <!-- 28 -->
+  <div class="q" id="q-28" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 28.</span>
+      <span class="q-stem">针对我司产品招标采购，关于“竞争性谈判”与“竞争性磋商”的分析哪些是正确的？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、竞争性谈判采用多轮报价以低价中标，容易出现低价恶意竞争，难以保证按要求交付，最终损害客户利益，因此该方式占比在降低</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、竞争性磋商先竞价再打分，综合评分定标，最后比的是综合实力，更有利于保障客户利益，因此该方式占比逐年递增</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、面对不太明确需求的招标采购单位，“竞争性磋商”对于供应商向磋商小组展示产品质量、服务等有优势</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、竞争性谈判和竞争性磋商有些使用条件相似的，因此对我司产品都适用</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、政府购买服务类的项目更适合使用竞争性磋商方式</span></li>
+    </ul>
+  </div>
+
+  <!-- 29 -->
+  <div class="q" id="q-29" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 29.</span>
+      <span class="q-stem">ZX采用“年度服务费”方式，以覆盖长期持续投入的成本，并确保用户能享受到更专业产品与优质服务。它属于定制产品，需单独开发、单独更新、单独运维服务，不仅是前期研发投入大，后期的系统更新升级、运维成本都比标准产品有着显著的增加。下列哪些是可向客户说明的成本？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、一系列个性化定制内容</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、定制系统无法像标准产品统一更新升级，研发工程师需定期单独更新，占用开发资源</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、ZX拥有多种额外特殊功能</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、日常技术服务，因其属专业产品，需进行操作宣讲或培训才能用好，且因定制APP不上架，用户下载/安装时可能需要的支持也更多，技术服务成本更高</span></li>
+    </ul>
+  </div>
+
+  <!-- 30 -->
+  <div class="q" id="q-30" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 30.</span>
+      <span class="q-stem">如果客户问：企业或个人使用了JMMF，聊天内容就无法被监管了，国家相关部门是否会禁止销售JMMF给企业或个人？下列哪些回答正确：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、我们不能曲解公安机关维护网络安全的工作---就是随便地监听公民的合法通信</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、根据《网络安全法》、《数据安全法》或《个人信息保护法》，国家保护个人、组织与数据有关的权益，防止数据泄露或者被窃取、篡改，并鼓励数据安全等领域的技术推广和商业创新</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、MF不是帮助客户（的违法行为）躲避政府监管，而是保护客户的数据安全，避免被非法的大数据分析或黑客攻击</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、用户使用平台类通信系统就像去银行存钱，政府必须监管，而用户购买MF就像购买保险柜，放置家中存放个人物品，无需向政府报备</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、如果发现客户利用MF从事非法活动的，我司将根据《网络安全法》第四十七条规定，立即停止向其提供通信技术服务，将导致其无法使用MF</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">F、作为厂家，在出售产品时，会在产品《使用约定书》中明确界定责任，遵循“谁买谁负责”原则</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">G、MF用户体量小，没有社会动员能力，无法组织涉恐，涉暴活动</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250306修改说明：修改题干，增加题支D，从录制的数字人录像中来】</p>
+      <p>【20250617修改说明：修改题支F，删除“菜刀”描述，菜刀是敏感词，不适合在网络上说；删除题支H，防弹车说法与KX相近，例会有提到今后MF都不说防弹车，以免两单位在有关联】</p>
+    </div>
+  </div>
+
+  <!-- 31 -->
+  <div class="q" id="q-31" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 31.</span>
+      <span class="q-stem">“盾图”可以被发送人在任意时间内撤回，且撤回后在页面上没有提示记录</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：撤回后在页面上有提示记录】</p>
+    </div>
+  </div>
+
+  <!-- 32 -->
+  <div class="q" id="q-32" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 32.</span>
+      <span class="q-stem">MF、工控MD都有Type-C供电</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250508例会，支持部说明近期有工控MD因接错电源导致CPU烧毁，陈总提醒大家注意：工控MD适配器是DC口的，不要用Type-c的适配器去插MD上的Type-c口】</p>
+    </div>
+  </div>
+
+  <!-- 33 -->
+  <div class="q" id="q-33" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 33.</span>
+      <span class="q-stem">SMKX如发送重要消息可使用戳一戳功能，对方聊天窗口立即弹出，实现消息强提醒。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 34 -->
+  <div class="q" id="q-34" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 34.</span>
+      <span class="q-stem">“T+”最高支持隐藏500KB的文件。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 35 -->
+  <div class="q" id="q-35" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 35.</span>
+      <span class="q-stem">MF虚拟账号由 4～8 位“字母或数字”构成，设置时应使用“字母与数字”混合，以避免其他用户通过猜测搜索到其他成员账号</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250516，销售中心群发布，JMMF使用手册密主版，4～10位，字母或数字】</p>
+    </div>
+  </div>
+
+  <!-- 36 -->
+  <div class="q" id="q-36" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 36.</span>
+      <span class="q-stem">视频采集加密回传HS的设备账号授权涉及设备适配，有相当工作量。HS默认版本不支持接无人机等外设，仅在客户提出需求后，根据设备型号评估，由商务商谈费用。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 37 -->
+  <div class="q" id="q-37" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 37.</span>
+      <span class="q-stem">向客户讲解APP下载时，注意：我司APP应用的下载，除了手机内置应用市场，扫描邀请二维码也可以进入应用下载页。一些小众或者特殊机型无法从应用市场下载的，可以通过这样的方式</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 38 -->
+  <div class="q" id="q-38" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 38.</span>
+      <span class="q-stem">“密主”是用户也是超级管理员，密主可远程一键禁用用户账号、远程销毁对方聊天内容，防止信息外泄；密主还可远程一键重置MF主机，将其恢复到出厂状态，主机内所有注册数据将彻底删除无法恢复。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 39 -->
+  <div class="q" id="q-39" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 39.</span>
+      <span class="q-stem">如非设备因素，密主重置主机后或虚拟号密主忘记密码的，需我司提供系统恢复服务，收费标准为：密主可重置主机的，无需寄回主机，我司提供新激活码，收费3800；如虚拟号密主忘记密码或其他情形，无法登录系统或重置主机的，需寄回主机，由我司重置或更换主机，则收费5000</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：来源，23年10月23日销售中心大群陈总发布，已同步到销售包。目前收费标准没有区分MF或者是MD。但“虚拟号”重置相对要投入更多精力与审核，费用高一些】</p>
+    </div>
+  </div>
+
+  <!-- 40 -->
+  <div class="q" id="q-40" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 40.</span>
+      <span class="q-stem">向客户发送“产品使用规范”、与客户交流时，不要用“系统可传输非密消息”这样的修辞，改为“本系统可用于传输工作秘密和敏感信息”。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 41 -->
+  <div class="q" id="q-41" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 41.</span>
+      <span class="q-stem">军队、保密等客户如提到“安司密信”、“信源密信”时，可以适当说明，根据相关应用下载平台上这两款产品评论信息，基本可判断：这两款产品面向个人用户，加密机制和我司必然不同，且有很多评论说它是骗子的天堂、诈骗的好帮手；其他信息也表明其长期与公安部门合作，有可能成为协助取证的钓鱼平台，否则这些平台难以正常运营。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 42 -->
+  <div class="q" id="q-42" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 42.</span>
+      <span class="q-stem">“T+”的信息隐写是利用图像变换后的冗余空间来存储信息，载体图的尺寸和大小在隐藏信息后不会变化。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 43 -->
+  <div class="q" id="q-43" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 43.</span>
+      <span class="q-stem">BK通信系统是怎样进行身份认证的？答：（1）（___）（2）手机号账户：使用用户手机号，外加短信校验后验证；ZX还可生成个人专用“T+”验证图片，对应分发给相应的人员，同样也需外加短信校验 （3）虚拟号账户：通常使用虚拟号，并通过绑定的手机号短信校验后验证；ZX可由后台生成“T+”图片，用户扫描图片验证身份，外加短信校验。虚拟号在特殊情况不绑定手机的，可以由后台生成附加的验证码来校验 （4）BK通信系统还会对设备进行校验，一旦用户更换手机设备登录，其他用户将收到提醒</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、管理员发送二维码图片作为验证图片</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、终端信息有登记，避免未登录的终端登录应用</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、管理后台预设白名单，只有白名单内的用户才有账号用于验证身份</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、白名单账号和密码都要从管理员处获取</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250908修改，题支（4）原表述不严谨】</p>
+      <p>【20250909修改，题支（2）表述与现在不太相符了，现在扫描图片，KX是用于连接服务器；ZX中T+可以用来验证身份（替代输入号码）；验证口令是针对图片的，虚拟号不绑定手机时，可以在平台生成验证码】</p>
+    </div>
+  </div>
+
+  <!-- 44 -->
+  <div class="q" id="q-44" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 44.</span>
+      <span class="q-stem">下列关于“指挥标记”的说法，哪个不正确：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、指挥参与者都可添加指挥标记</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、指挥标记共享范围：标记创建者、指挥员、行动成员可查看所有指挥标记</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、指挥员可删除修改所有参与者的指挥标记</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、结束指挥后，所有指挥标记同步删除</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：根据手册说明，只有“主指挥”才可这样删除】</p>
+    </div>
+  </div>
+
+  <!-- 45 -->
+  <div class="q" id="q-45" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 45.</span>
+      <span class="q-stem">针对有跨境业务的单位（如国企），可说明BK产品对比他们现有的全员办公系统与专业视频系统的区别，或优势的应用场景，下面的说法不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、跨境通联：KX，更安全（数据高强度加密）、更便捷（中小规模应用）</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、私域通联：MF，更灵活（密主可随时邀请）、更商务（广大商务群体）</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、指挥调度：HS，更迅捷（境内部署与应用）、更强大（对接各种外设）</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、内网通联：SMKX，更合规（可防止高密低流）、更高效（云文档协同编辑）</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20251117陈总在例会上说明，并在中心群修改发布；SMKX，现在还不会用于跨境业务】</p>
+    </div>
+  </div>
+
+  <!-- 46 -->
+  <div class="q" id="q-46" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 46.</span>
+      <span class="q-stem">新HS、HX、KX的软件定位功能正常，如果出现定位偏差特别大的问题，并非软件功能问题，但是受设备本身设置和周围环境情况影响，可能出现偏差特别大的情况。下列哪个不属于影响因素：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、HX、KX等应用如果未做保活和后台网络使用权限，应用切入后台或者锁屏情况下，无法及时上传更新位置信息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、应用未被授予类似“始终允许获取位置信息”的权限，应用切入后台或者锁屏情况下，无法及时上传更新位置信息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、应用未被授予类似“使用精确位置”的权限，系统接口可能提供虚假定位信息</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、应用未开启高频定位，系统未及时更新位置信息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">E、终端在弱网环境，定位信息获取、上传可能不及时</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">F、在某些特定地区或者敏感单位附近，受基站等影响，定位和上传异常</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250811饶总在销售中心群发布；其中D是KX特有，但是，开启它，只是更及时更新位置信息，与偏差特别大的异常没有直接的关系】</p>
+      <p>【解读：20250811饶总在销售中心群发布】</p>
+    </div>
+  </div>
+
+  <!-- 47 -->
+  <div class="q" id="q-47" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 47.</span>
+      <span class="q-stem">我司产品的内置阅读技术可不依赖第三方应用查看多种常用文档格式，处理过程均在可信执行环境中完成，实现“文档不落地”的安全要求。这些常用文档格式包括：doc / docx、xls / xlsx、ppt / pptx、pdf、txt、wps、（ ）等</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、rtf</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、csv</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、dif</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、dbf</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">E、ofd</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：饶总在20250901例会上介绍】</p>
+    </div>
+  </div>
+
+  <!-- 48 -->
+  <div class="q" id="q-48" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 48.</span>
+      <span class="q-stem">关于企业或政府机构是否可以使用KX，说法错误的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、国家机关、合法经营的企事业单位都可以使用KX，用于保护保护政府部门的工作秘密或企业的商业秘密</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、根据《网络安全法》，国家鼓励上述单位使用通过相关部门（如国家密码管理局、公安部网络安全保卫局等）权威认证的网络安全产品</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、上述单位使用KX，还有助于避免黑客的入侵或境外间谍的窃听</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、KX还可在上述单位使用并作为安全通信工具来传输国家秘密</span></li>
+    </ul>
+  </div>
+
+  <!-- 49 -->
+  <div class="q" id="q-49" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 49.</span>
+      <span class="q-stem">关于BK通信系统进入信创目录问题，下列描述不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、信创目录主要针对硬件或者核心性、基础性的设备的强制要求，但目录未设置软件类别</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、由于目录未设置软件类别，在目前情况下，BK通信系统作为通信软件在检测之后仍进不了目录</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、如以服务端方式，可申请进信创目录</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、BK通信系统已针对信创的主流CPU和操作系统做了适配</span></li>
+    </ul>
+  </div>
+
+  <!-- 50 -->
+  <div class="q" id="q-50" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 50.</span>
+      <span class="q-stem">关于BK通信系统后台的通知公告功能，以下说法哪项说法有误：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、可指定用户发送</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、可发送文本、图片、文件等多类型通知消息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、支持定时发送，可查看推送状态</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、支持短信推送，且服务器已配置硬件短信猫或第三方短信平台</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250909修改说明：通知公告功能，现在群里也有了，因此，针对本题的情况，要加一个“后台”的限定词】</p>
+    </div>
+  </div>
+
+  <!-- 51 -->
+  <div class="q" id="q-51" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 51.</span>
+      <span class="q-stem">向客户说明“YDMF”三步激活系统，下面哪项操作不属这三步？</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、MF只要插上网线与通电后，2分钟内完成自启动（无需任何人工操作）</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、用户手机下载 CC APP，输入MF的ID与激活码，（第一个注册并登录的）成为密主</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、密主设置是否允许用户自行注册账号，若不允许，密主提前为好友创建账号</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、密主向好友发出邀请，告知MFID，好友手机只要安装 CC APP（不需要购买MF服务器），输入MFID与手机号，即可登录MF，与密主安全通信</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：MF默认是开启自行注册，因此不需要特别设置】</p>
+    </div>
+  </div>
+
+  <!-- 52 -->
+  <div class="q" id="q-52" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 52.</span>
+      <span class="q-stem">每台MF都有1个主人（称为“密主”），首个注册并登录的人将成为“密主”，“密主”具有一些特殊权限，下列描述哪项不恰当：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、邀请好友：可邀请好友加入、禁用或删除MF用户</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、注册管理：可开放或关闭MF用户注册，关闭后，需密主添加白名单后，其他用户才可加入</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、远程数据销毁：远程销毁对方手机聊天内容，防外泄</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、删除群聊消息：即使超过2分钟，还可以撤销某条群聊消息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">E、固件升级：轻量级固件升级，简单便捷</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20240618备注说明：密主现在已经可以不限时地撤销消息了】</p>
+      <p>【20240919修改说明：调整顺序，增加E】</p>
+      <p>【20250909修改说明：把20240919增加的删除了，C要区分是哪个型号的MF，C型的不行】</p>
+    </div>
+  </div>
+
+  <!-- 53 -->
+  <div class="q" id="q-53" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 53.</span>
+      <span class="q-stem">BK通信系统卸载再安装或换一部手机，关于本地数据能否保留同步。下面说法错误的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、当手机卸载BK通信系统再安装，本地通信数据会清空</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">B、手机卸载BK通信系统前，将本地通信数据备份，再安装时将备份数据恢复即可同步</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、BK通信系统消息没有留存在服务器，所以手机卸载BK通信系统再安装原来的消息就无法恢复</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、如果换一个设备（如手机）登录BK通信系统账号，原有的消息也无法同步</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250909修改说明：原来把PC端也一起说，但情况会比较复杂，不好描述，单说手机端】</p>
+    </div>
+  </div>
+
+  <!-- 54 -->
+  <div class="q" id="q-54" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 54.</span>
+      <span class="q-stem">管理者分发客户端验证图片（或用户账号），不会被其他人冒用，系统有多重验证信息，有白名单、______、验证短信（或验证图口令）可有效防范。即使其他人拿到所有验证信息，也会被发现。</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、UDID关联信息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、“T+”图片</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、手机账号或虚拟号</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、不可伪造的验证图片</span></li>
+    </ul>
+  </div>
+
+  <!-- 55 -->
+  <div class="q" id="q-55" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 55.</span>
+      <span class="q-stem">下面关于我司开发接入的智能眼镜的能力，哪些是正确的：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、外观特点：相比上一代的智能眼镜，外观更接近于日常穿戴</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、实现了视频实时回传：而市面上智能眼镜大部分无法实现实时视频流回传，都是拍摄视频存储在眼镜的存储卡内，再通过APP导出</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、回传的视频不经过第三方平台：通过直接调用眼镜硬件，从眼镜回传到私有部署的流媒体网关，在视频指挥平台展示；而市面上少数能实时回传视频的智能眼镜，是将视频回传至厂商平台，然后通过开放接口，再分发到不同系统</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、视频实时帧加密：是目前国内唯一能实现视频帧加密回传的智能眼镜，但只有对接我司的视频指挥平台，才能做到帧加密回传</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、硬件性能：由于眼镜镜腿空间有限且实时传输视频电量消耗较大，所以根据眼镜目前多数硬件配置只能支撑数十分钟视频回传；现在的眼镜是第一代产品，我们正在对接硬件厂商提升眼镜硬件，未来会有第二、三代，如：更长的拍摄续航，更清晰的摄像效果等</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20251029周总关于智能眼镜的说明，销售中心大群；20251113 周总关于智能眼镜再补充，销售中心大群；20251124 例会陈总、周总的说明】</p>
+    </div>
+  </div>
+
+  <!-- 56 -->
+  <div class="q" id="q-56" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 56.</span>
+      <span class="q-stem">下面的APP，哪些能与CC互通：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、CC 国际版</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">B、QS</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、JMMF</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、CU</span></li>
+    </ul>
+  </div>
+
+  <!-- 57 -->
+  <div class="q" id="q-57" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 57.</span>
+      <span class="q-stem">“KX”在军队的应用场景可包括：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、军队内部日常工作通联。如：发送通知公告、政治教育传达，内容禁止截屏、文档安全可控，替代“某信”；实现移动加密电话会议、视频通话、文件安全传输等，提高工作效率</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、军工及军地通信。如：军队与后勤保障、军工企业、工程项目单位的加密通信。确保工程建设、武器测试、图纸设计、物资供应等敏感信息不外泄</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、军警民联防。如：军警民通信需要使用无线通信手段，必须能防窃听、防泄密。外部信息员（如：民兵、情报人员等）情报上报、任务分派等</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、非战争军事行动通联。如：抗洪抢险、军地安保、拉练演习时，军队与政府部门（如：军融办、公安、交通等）安全事务沟通与调度指挥。战备物资、车辆路线、时间、人员等信息避免留存在公网上</span></li>
+    </ul>
+  </div>
+
+  <!-- 58 -->
+  <div class="q" id="q-58" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 58.</span>
+      <span class="q-stem">以下对视频指挥各组成部分描述正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、KX好比单位配备的“公务防弹车”，每天接送员工上下班及出外勤，实现日常安全通联</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、HS，类似“监控中心”，用于领导在单位观看前线车辆（KX）所采集的视频画面与车子位置，实现远程指挥决策</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、XH，类似安装在车内的“对讲机”（蓝牙咪）</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、HX，好比“移动监控中心”，包含监控（HS）与通联（KX），所以简称“HX”，用户使用手机就可以查看人员分布、手机或无人机等采集的视频，实现前线战术指挥</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250819 陈总发销售群消息，HX，好比“移动指挥车”】</p>
+    </div>
+  </div>
+
+  <!-- 59 -->
+  <div class="q" id="q-59" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 59.</span>
+      <span class="q-stem">BK通信系统安卓版要在境外使用时，为了让其能接收到消息推送，建议采取什么方法？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、手动安装谷歌推送服务（FCM，Firebase Cloud Messaging）</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、在BK通信系统APP设置—消息设置—开启谷歌FCM推送服务</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、安装包可通过管理员向我司索取，需提供手机型号信息</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、如果使用境外版本手机，对应的BK通信系统服务器部署于境外，推送时效将更有保证</span></li>
+    </ul>
+  </div>
+
+  <!-- 60 -->
+  <div class="q" id="q-60" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 60.</span>
+      <span class="q-stem">现有的文档分享方式有很大的安全风险，安全文档可有效解决这些风险：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、BK通信系统安全文档，只有创建者，和接收者的账号终端可以查看，且无法另存</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、可限制能否转发，限制查看时间</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、创建者可随时变更或撤消文档对全部人员或具体人员的授权</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、自动生成与账号关联的数字水印，如相机拍照泄密，可追查哪个账号泄露出去</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、创建者可以知道什么人看过，什么时间看</span></li>
+    </ul>
+  </div>
+
+  <!-- 61 -->
+  <div class="q" id="q-61" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 61.</span>
+      <span class="q-stem">客户如果问：利用Diffie-Hellman的原理进行密钥交换时是否安全？以下哪些适合用来说明它的安全性：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、机制安全。Diffie-Hellman是一种密钥交换算法，本身就是一种能够让共享密钥安全穿越不安全网络的机制</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、算法安全。它的有效性依赖于计算离散对数的难度，BK通信系统采用国密算法，密钥交换使用ECDHE，在算法上具有更高的安全性</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、传输安全。算法是在SSL/TLS加密的传输层中进行交换，可确保交换信息传输的安全</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、防攻击，进一步确保交换安全。BK通信系统在通信会话发起前，由于会话双方的身份是经过事先确认过的，因而不会受到阻塞攻击和中间人攻击，确保了密钥交换的安全性</span></li>
+    </ul>
+  </div>
+
+  <!-- 62 -->
+  <div class="q" id="q-62" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 62.</span>
+      <span class="q-stem">BK通信系统的客户端之间的通信是通过服务器转发的，并且可以确保信息不被非法破译。下面哪些说法可以用来支持这一点？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、消息在安全传输层内传输：对攻击（如重放攻击、中间人攻击）做了防范，加上服务器自身严密防护，第三方要攻击服务器截获信息是非常困难的</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、消息端到端加密：用于客户端消息加密的会话密钥是通信双方自动协商产生，（且采用国密KDF+DH棘轮算法不断变化），一话一密，确保第三方无法获取密钥，（也确保后续会话的前向和后向安全性），无法获知消息内容</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、BK通信系统服务器不保存通信数据，也不保存密钥，管理员登录需经过严格的身份认证，并且有审计记录，可确保管理员不会截取数据</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、BK通信系统经过军队、国家密码管理局、国家保密局、公安有关部门的测试，得到……</span></li>
+    </ul>
+    <div class="cut-note">注：第 24 题 D 选项后半句及后续可能存在的内容在原截图中被截断；正确项按作答结果（A、B、D）标记。</div>
+  </div>
+
+  <!-- 63 -->
+  <div class="q" id="q-63" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 63.</span>
+      <span class="q-stem">BK通信系统能真正做到“大隐隐于市”，这是由于：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark check"></span><span class="txt">A、BK通信系统是面向机构用户的专用安全通信系统，不受法律监管</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、BK通信系统不需要专网专线（如军队的光纤网与专用基站、政务内网等），而是通过高强度的加密技术就可在公网进行安全数据传输，极大地提高数据通达率，应用场景更广泛</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、BK通信系统不需要使用定制手机（如部队的加密手机），在普通智能机上就可安装，用户无须带两部手机，更加便捷也更加隐蔽</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、BK通信系统的私有部署与加密技术，可避免被黑客或境外监管部门定位追踪</span></li>
+    </ul>
+  </div>
+
+  <!-- 64 -->
+  <div class="q" id="q-64" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 64.</span>
+      <span class="q-stem">销售中心应对用户小众品牌手机推送问题时，需要解释和注意的事项包括：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、自身没有官方推送渠道（如：一加），消息推送是通过第三方进行</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、针对小众品牌推送，我司针对性的做了优化，但是受限于系统自身的推送机制不可控，还是存在推送延迟或丢失的可能</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、若发现推送问题频发，及时与产品部反馈</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、提醒用户及时升级手机操作系统版本</span></li>
+    </ul>
+  </div>
+
+  <!-- 65 -->
+  <div class="q" id="q-65" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 65.</span>
+      <span class="q-stem">下面哪些属于MF的使用场景：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、保护招、投标文件制作阶段涉及的敏感信息，如：企业财务信息、产品技术参数、投标报价等</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、保护重要项目的商谈涉及的敏感信息，如：在未正式签订合作协议之前，双方商讨的合作条款等内容</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、保护个人隐私，特别像一些社会名流（明星、商业大佬等）比较注重个人隐私与外部形象，但若交友不慎，对方可能将其历史聊天记录随意截图，向外传播，或断章取义后提供给相关部门，将给受害者造成经济或名誉上的重大损失</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、保护其他一些不便在微信上留下记录的属于“灰色地带”的通信记录</span></li>
+    </ul>
+  </div>
+
+  <!-- 66 -->
+  <div class="q" id="q-66" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 66.</span>
+      <span class="q-stem">MF通电通网激活后，首个注册登录该MF的用户成为“密主”，对MF拥有管理权限（包括开放用户注册加入、禁用/删除用户、用户数据远程销毁等），受邀用户只需普通智能手机下载CC APP，注册后，就能快速实现专业级的加密聊天，1台服务器可支持10-50个用户</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：MF有A型、B型、C型，各版本功能不一样，用户数据远程销毁，在C型中取消了-20250904】</p>
+    </div>
+  </div>
+
+  <!-- 67 -->
+  <div class="q" id="q-67" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 67.</span>
+      <span class="q-stem">面向C端客户时，可以这样介绍MF密主专有的功能：“密主”是用户也是超级管理员，密主可远程一键禁用用户账号、远程销毁对方聊天内容，防止信息外泄。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：见23年11月16日《微型加密即时通信解决方案》，陈总在团队长群发布，相关MD特性的内容，在MD说明书中也有，销售应当也知道】</p>
+      <p>【20250611修改说明、解读：根据20250331陈总发布的新的MF型号售价PPT，C30-C型，不可以重置主机，虽然原题说MD也没错，但为让大家加深印象，将MD改为MF，并将对改为错】</p>
+      <p>【20250903修改说明、解读：根据202508陈总的要求，取消C型的远程销毁对方聊天记录功能，并且不特别说明、宣传。把后半句的远程一键重置去掉，这个大家应该是知道了】</p>
+    </div>
+  </div>
+
+  <!-- 68 -->
+  <div class="q" id="q-68" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 68.</span>
+      <span class="q-stem">MF，好比“私家商务车”，可供小单位或小群体的商务通勤，即插即用、便捷安全。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250819 陈总发销售群消息】</p>
+    </div>
+  </div>
+
+  <!-- 69 -->
+  <div class="q" id="q-69" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 69.</span>
+      <span class="q-stem">在HS中，当发起音视频指挥后，地图模式自动切换为指挥模式，用户也可以手动在常规模式和指挥模式间切换</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：根据HS产品手册，虽然是产品手册中的，但是它是常功能】</p>
+    </div>
+  </div>
+
+  <!-- 70 -->
+  <div class="q" id="q-70" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 70.</span>
+      <span class="q-stem">SMKX，好比“有轨列车”，只能在单位内网运行，头等舱、一等舱、二等舱类似机密、秘密、内部密级，实现保密通信</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250819 陈总发销售群消息】</p>
+    </div>
+  </div>
+
+  <!-- 71 -->
+  <div class="q" id="q-71" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 71.</span>
+      <span class="q-stem">新版本的安全文档创建时，上传文件的上限会与其他文件收发功能保持一致，上限均为1G，但实际使用中不建议上传过大的源文档（例如超过300MB），否则可能上传失败率较高、或安全文档生成时间过长</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：产品部在20250922例会上对安全文档功能的说明】</p>
+    </div>
+  </div>
+
+  <!-- 72 -->
+  <div class="q" id="q-72" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 72.</span>
+      <span class="q-stem">HX发起指挥的记录默认对上级指挥员可见，即使上级指挥员未参与指挥。发起人也可以设置某次指挥记录仅对参与人员可见</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：产品部在20250915例会上对HX功能的说明】</p>
+    </div>
+  </div>
+
+  <!-- 73 -->
+  <div class="q" id="q-73" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 73.</span>
+      <span class="q-stem">ZX，好比“改装防弹车”，可根据用户需求伪装成不同的车辆，外观与正常车辆无异，但安全性与隐蔽性都极高，用于跨境安全通联。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250819 陈总发销售群消息】</p>
+    </div>
+  </div>
+
+  <!-- 74 -->
+  <div class="q" id="q-74" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 74.</span>
+      <span class="q-stem">卫星、自组网通信，当没有网络时，搭建的临时道路，让车辆（通信工具）可正常通行，但道路不安全（没有加密），所以安全性主要看车子本身。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20250819 陈总发销售群消息】</p>
+    </div>
+  </div>
+
+  <!-- 75 -->
+  <div class="q" id="q-75" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 75.</span>
+      <span class="q-stem">HS的行动、通信、指挥、设备账号都支持使用昵称、账号、首字母、拼音以及部门等方式对用户进行搜索</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：根据HS产品手册，虽然是产品手册中的，但是该常用功能，应该学习和掌握】</p>
+    </div>
+  </div>
+
+  <!-- 76 -->
+  <div class="q" id="q-76" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 76.</span>
+      <span class="q-stem">BK通信系统加密后的数据包仍然是正常的普通数据包格式，而这种格式的数据包在公网上随处可见，因此并不容易被大数据分析出来。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="cut-note">注：本题的正确答案框及解析在原截图中被截断；正确项“对”系根据作答结果推算。</div>
+  </div>
+
+  <!-- 77 -->
+  <div class="q" id="q-77" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 77.</span>
+      <span class="q-stem">KX具有识别敏感信息并进行相应处理的保密管理措施，但以下描述与该措施不相符的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、可利用建好的数学模型对图片进行识别，若识别为国家秘密文件，则阻断发磅并发出报警信息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、为防止用户发送违规信息，客户端可自动识别与处置</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、管理后台可以设置一、二级敏感词库</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、如果用户发送的文字或图片上的内容包含敏感词，客户端将阻止发送并生成违规日志发送到管理后台</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260316陈总发“KX：工作秘密移动通信系统”PPT，要区分是一级，还是二级敏感词，按不同方式处理】</p>
+    </div>
+  </div>
+
+  <!-- 78 -->
+  <div class="q" id="q-78" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 78.</span>
+      <span class="q-stem">BK通信系统可满足政务、军队、企业客户的日常安全通信需求。BK通信系统有权威资质，能实现文本、语音、图片、视频、文件、语音电话等加密即时通信，实现___(___)加密，覆盖客户工作安全通信各类应用场景</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、点对点</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">B、端到端</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、一对多</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、多对多</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250909修订说明：删除了“安全文档”，描述更准确】</p>
+    </div>
+  </div>
+
+  <!-- 79 -->
+  <div class="q" id="q-79" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 79.</span>
+      <span class="q-stem">若有客户员工互相发不合规的内容，想找我们公司破解，提取互发内容，我们不可以提取，因为（1）服务器上不留存通信数据（2）___（___）（3）员工之间会话密钥是通信双方经由协商生成的，我们没有密钥</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、员工手机没有办法获取到</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、员工手机只有他们自己才能解锁</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、员工手机上的内容都是经过加密的</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、员工手机上的内容会经常删除</span></li>
+    </ul>
+  </div>
+
+  <!-- 80 -->
+  <div class="q" id="q-80" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 80.</span>
+      <span class="q-stem">BK通信系统服务器是否保存用户的通话内容？回答正确的是：（1）服务器不保存通信消息内容，消息内容只有用户自己的手机有，这些数据也都是加密的（2）管理平台的配置信息，如用户白名单、群组、系统设置等信息，当然需要保存在服务器上，这是服务器运行和管理所必须的。但是上述保存的数据，都是加密过，且用容器保护的，包括管理员都不能直接读取（3）___（___）</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、这些信息被删除后，不能恢复，所以管理员要慎重操作</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、管理员只能对记录信息进行备份、删除、恢复等操作</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、如果管理员在后台选择保存通信数据，后台将保存</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、如果管理员在后台选择保存通信数据，后台将保存，但是数据是加密的，管理员也不能破解</span></li>
+    </ul>
+  </div>
+
+  <!-- 81 -->
+  <div class="q" id="q-81" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 81.</span>
+      <span class="q-stem">关于BK通信系统如何保障终端数据安全，下列说法正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、多重认证：登录“KX”环节，采用多重身份认证技术，确保人员可信</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、增强阅后即焚：敏感信息“增强阅后即焚”，且防止截屏、存储、转发等</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、手机加固：对手机采取特殊的加固保护措施，增强手机的防病毒能力</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、数据销毁：手机不慎丢失，可通过后台“远程数据销毁”，防止数据外泄</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【修改说明：22050306修改题干，确保改为保障，修改题支D，去掉安全文档】</p>
+    </div>
+  </div>
+
+  <!-- 82 -->
+  <div class="q" id="q-82" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 82.</span>
+      <span class="q-stem">以下关于实时位置共享功能和群对讲的功能，描述正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、实时位置共享和群对讲为2个独立的功能入口</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、实时位置共享和对讲均无需邀请加入，发起之后，会话内人员自行加入和退出</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、实时位置共享功能增加了对讲功能</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、群聊单聊都有实时位置共享，都包括对讲</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、群对讲功能只能在群聊中发起</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">F、指挥群也有群对讲功能</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">G、群对讲内可以开启实时位置共享，但默认不开启，需要用户手动开启，也只有开启了的用户能看到互相位置</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">H、实时位置共享强制共享位置，无法关闭位置</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20251225跨部门交流分享安全文档，普通群有该功能，指挥群因已有语音指挥的对讲，暂无该功能】</p>
+    </div>
+  </div>
+
+  <!-- 83 -->
+  <div class="q" id="q-83" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 83.</span>
+      <span class="q-stem">关于HS、HX的指挥记录，下列说法正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、发起指挥时，可选择指挥记录可见范围，默认是“上级指挥员及参与者可见”，还可选择“仅参与者可见”</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、在HX或HS，发起者可看指挥记录详情</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、HX参与者，可见记录基础信息，不可看详情</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、HS参与者，如果不是主指挥的上级指挥员，无法查看指挥记录</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、HS参与者，如果是主指挥的上级指挥员，可以查看指挥记录详情</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">F、在默认模式下，上级指挥员即便没有参与指挥，也可以看发起者的指挥记录详情</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">G、在非默认模式下，上级指挥员即便没有参与指挥，也可以看发起者的指挥记录基础信息</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20251225跨部门交流分享安全文档，默认模式为“上级指挥员及参考者可见”，当上级指挥员在“仅参与者可见”时，没有参与指挥，就看不到指挥记录，连基础信息也没有】</p>
+    </div>
+  </div>
+
+  <!-- 84 -->
+  <div class="q" id="q-84" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 84.</span>
+      <span class="q-stem">MF在管理方面有哪些技术特点？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、在出厂时每台MF有独立的激活码，激活码使用后即作废</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、首个注册并登录者即为MF密主，对MF有自主管理权限</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、密主可在应用端进行MF管理操作，包括进行MF人员管理、基础设置等</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、密主还有一些特权，如不限时擦除自己或他人的聊天记录，远程删除其他成员的聊天记录等</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20250306修改说明：因为未交付给客户通过PC浏览器访问MF管理后台的方式，替换题支D】</p>
+    </div>
+  </div>
+
+  <!-- 85 -->
+  <div class="q" id="q-85" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 85.</span>
+      <span class="q-stem">关于内部人员能否与勾连人员使用BK通信系统来通信、用BK通信系统泄密，以及相关领导是否要承担连带责任等问题，以下说法正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、BK通信系统是私有化部署的单位内部的加密通信系统，用户账号必须经审核后由管理员创建授权</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、用户账号如果更换设备登录，原设备账号会被退出，同时会向其联系人发出提示</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、BK通信系统具有阅后即焚、安全文档、防截屏等功能，传递敏感信息受管控，不能向外任意发送</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、系统交付后，我司团队会对用户进行操作培训与保密宣传教育，系统也会定期推送保密注意事项，告知用户须合规使用</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、BK通信系统数据端到端加密传输，终端消息加密存储，服务器不保存通信数据，外部无法获取数据；即使有人无意中违规传输了高密级消息，也不会被大数据分析或相关保密机构审查到，针对此事件，各单位内部开展批评教育，不会牵连到领导</span></li>
+    </ul>
+  </div>
+
+  <!-- 86 -->
+  <div class="q" id="q-86" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 86.</span>
+      <span class="q-stem">如何证明服务器不存通信数据？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、服务器是私有化部署给客户，服务器仅存用户账号基本信息，不保存用户通信数据（如文本、语音条、实时通话与视频等）</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、对于没及时接收的“文件与图片”只有14天的临时存储期，这是为了确保接收端用户的使用体验，如果没及时接收，2周后服务器也会自动删除</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、所有数据（如文本、语音、视频、文件与图片）都是采用端到端加密的，管理员与服务器均无密钥，无法解密，因此长期存储这些数据没有意义</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、不仅系统管理员（即客户）无法查看通信内容，厂家更是无法知悉用户的任何信息（包括用户的账号与通信内容），因此，服务器存不存在数据对厂家没有任何意义</span></li>
+    </ul>
+  </div>
+
+  <!-- 87 -->
+  <div class="q" id="q-87" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 87.</span>
+      <span class="q-stem">客户问：BK通信系统APP安装时获取用户手机这么多权限，是否会监听我的手机？下面回答正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、相关权限仅为确保APP功能正常使用，比如相机、麦克风等，均未超权索要，对比同行我们不要求敏感权限，如：上传用户的手机联系人</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、系统是私有化部署，客户自主管控服务器和管理后台、自主创建用户账号，服务器不保存通讯数据。厂家也不知道上述信息，故无法监听</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、采用端到端加密，通信双方手机自动产生会话密钥，动态变化、一话一密，服务器与管理员都没办法获取密钥，因此无法窃听通信内容。（不像微信、钉钉由中央服务器分发密钥，因此数据在服务器明文存储）</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、获取的其他权限，还为了保证APP正常保活，以及必要时远程一键删除数据的需要</span></li>
+    </ul>
+  </div>
+
+  <!-- 88 -->
+  <div class="q" id="q-88" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 88.</span>
+      <span class="q-stem">客户问：如果服务器不保存数据，监管部门查不了通信内容，这样是否合法合规？下面哪些是针对此问题的回答</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、根据《网络安全法》相关规定，面向公众开放的即时通讯、信息发布平台（如微信、微博等），属社交平台，它们需明文保存数据，并接受网信部门监管</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、BK通信系统是面向国家机关、政府部门或法人机构的专用加密通信系统，保护其内部通信数据安全，而非面向公众的社交平台，因此是合法合规</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、获取用户数据对我司百害无一利，违法且严重损害公司信誉，更不符合公司的价值观</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、BK通信系统客户须是境内合法设立的法人主体，合同约定客户须在法律允许范围内使用，并做好权责说明</span></li>
+    </ul>
+  </div>
+
+  <!-- 89 -->
+  <div class="q" id="q-89" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 89.</span>
+      <span class="q-stem">SMKX不仅支持PC端，也可以支持PAD和手机端（需定制）</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260312，跨部门分享会】</p>
+    </div>
+  </div>
+
+  <!-- 90 -->
+  <div class="q" id="q-90" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 90.</span>
+      <span class="q-stem">在HS中，上级指挥员可以看到下级指挥的指挥记录基础信息</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：202501225产品培训；有条件的，如果是默认选择，连详情都可以看，但如果选择了仅参与者可见，上级指挥员只有在加入到指挥中，才能看，而且看的是详情】</p>
+    </div>
+  </div>
+
+  <!-- 91 -->
+  <div class="q" id="q-91" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 91.</span>
+      <span class="q-stem">《网络安全法》第二十四条规定“网络运营者为用户办理网络接入、域名注册服务，办理固定电话、移动电话等入网手续，或者为用户提供信息发布、即时通讯等服务，在与用户签订协议或者确认提供服务时，应当要求用户提供真实身份信息。用户不提供真实身份信息的，网络运营者不得为其提供相关服务。”根据该条款，我司要求用户提供真实身份信息，同时也必须确保接入该MF的人员身份信息真实</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：接入MF人员的身份真实性、使用管理等，应由密主负责】</p>
+    </div>
+  </div>
+
+  <!-- 92 -->
+  <div class="q" id="q-92" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 92.</span>
+      <span class="q-stem">BK通信系统是私有部署、数据包无特征、且高强度加密，没有人能知道谁在使用它，而且可以防截屏，防拍照，用户可以在上面发任何信息，不用担心被追责</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：BK通信系统是商用密码产品，用来保障日常的工作通信的，根据保密相关法规，除了涉密KX，其他不能用来传输秘密级以上信息】</p>
+    </div>
+  </div>
+
+  <!-- 93 -->
+  <div class="q" id="q-93" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 93.</span>
+      <span class="q-stem">“T+”用到了多种国密算法组合，起到最大作用的是非对称密码。因此，“T+”只能由特定的接收人解析，具有很高的安全性</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：一套密码解决方案的安全性，是整体发挥作用，不应向用户去说明哪种密码作用大。其次，特定接收人解析这个特性，主要是非对称密码在发挥作用】</p>
+    </div>
+  </div>
+
+  <!-- 94 -->
+  <div class="q" id="q-94" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 94.</span>
+      <span class="q-stem">如果客户询问智能眼镜的定价，下面说法不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、包括眼镜设备的费用</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、包括外设接入账号费用。眼镜作为外设，接入HS、HX系统，需要外设接入账号</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、包括眼镜接入手机端的网络费用</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、包括眼眼智能功能费用，即手机端APP-BKG里相关智能功能的费用</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260126例会】</p>
+    </div>
+  </div>
+
+  <!-- 95 -->
+  <div class="q" id="q-95" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 95.</span>
+      <span class="q-stem">以下哪个不属于KX的工作群管理功能：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、群内信息管理：群主/管理员可随时删除群里不当消息、或禁言，并设置群消息的最高密级</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、快速建群与撤群：群主可一键撤群，群里的消息将全部删除，防止敏感信息被恶意留存、外泄</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、群接龙：助力信息快速统计上报，实现信息安全高效流转，接龙进度实时呈现</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、后台自动登记群组台账，含群名/群主/成员等信息</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">E、外部临时通联人员禁止群组私下加好友，且不可查看群成员信息</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：陈总发BK产品体系PPT-20260604。A的后半部分是SMKX的功能】</p>
+    </div>
+  </div>
+
+  <!-- 96 -->
+  <div class="q" id="q-96" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 96.</span>
+      <span class="q-stem">以下对工作秘密移动安全通信KX的手机数据保护机制描述，不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、数据加密存储：APP内传输及处理的所有数据均加密存储于安全沙箱中，未经手动授权下载，数据绝不脱离保护环境</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、媒体隐私保护：聊天接收或应用内拍摄的图片，仅存于安全沙箱，不会自动存入系统相册，严防隐私泄露</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、文档安全阅读：内置自研文档阅读器，支持各类文件在线预览，确保敏感文档不落地</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、敏感图片或消息拦截：手机端的“数学模型”，无需上传用户通信数据，即可自动对图片或文字进行识别，若识别为敏感信息、或国家MM，则进行警示、或阻断</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：陈总发BK产品体系PPT-20260604。敏感图片或消息拦截，还是属于保密监管的措施】</p>
+    </div>
+  </div>
+
+  <!-- 97 -->
+  <div class="q" id="q-97" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 97.</span>
+      <span class="q-stem">两个人属于不同的国家、不同的组织，利用BK通信系统交流的方式有：（1）BK通信系统是基于互联网的安全通信系统，只要有网络，无论在哪个国家都能用，当然，他们应该至少同在一个服务器的白名单上，并且验证身份登录，互相加好友（2）（___）（3）如果两人日常通信分属不同的服务器，可在自身服务器中将对方加入白名单。BK通信系统支持同时登录连接多个服务器，并保持在线状态，能接收到其他服务器有新消息的提示，并且快速切换到其他服务器</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、不同国家、不同的组织，只要是连接到同一台服务器，可互加好友，都能通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、不同国家、不同的组织，连接到不同的服务器上，也可互加好友，实现通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、不同国家、不同的组织，由双方管理员连接服务器，可以互加好友，实现通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、不同国家、不同的组织，借助另一台公共服务器转发，可加好友实现通信</span></li>
+    </ul>
+  </div>
+
+  <!-- 98 -->
+  <div class="q" id="q-98" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 98.</span>
+      <span class="q-stem">下列对KX协同办公描述正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark check"></span><span class="txt">A、云文档：文档存在云端，方便共享与管理，可对人员设置下载、查阅权限，确保指定人员使用</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">B、在线文档：支持文档在线编辑、多人协作，实时保存与多端同步更新，提高办公协作效率</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、通知回执：批量推送文本、图片通知信息至全部或特定人员，并获知消息回执（已读、未读），实现紧急任务/通知安全下达</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、任务管理：群内下发任务，可获知任务进展，把控进度</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、工作台：便捷实现身份认证及第三方业务系统安全接入，实现数据安全传输，高效安全通联，打通业务场景，提高工作效率</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：陈总发BK产品体系PPT-20260604。A、B 是SMKX的协同办公功能】</p>
+    </div>
+  </div>
+
+  <!-- 99 -->
+  <div class="q" id="q-99" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 99.</span>
+      <span class="q-stem">下列哪些对SH一体机的描述是正确的：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、部署极简：公网IP已配置，6分钟即插即用</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、全域可达：内置无线网卡，全球通信</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、指挥枢纽：适用大型指挥任务与安保活动</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、机动灵活：6公斤的轻便机身，可置于案头或随车部署</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、迅捷安全：快速构建6路加密视频通信指挥</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260415最近版宣传册，指挥枢纽的说法，适用于硬件或云部署的SH；一体机是机动式视频指挥设备，可支撑的视频接入数较有限】</p>
+    </div>
+  </div>
+
+  <!-- 100 -->
+  <div class="q" id="q-100" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 100.</span>
+      <span class="q-stem">对QY加密通信指挥，下列描述哪些是正确的：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、星网融合：移动4/5G、互联网、通信卫星（高通量与低通量）、无线电波</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、功能丰富：视频通信指挥、多终端数据传输、天通卫星电话、北斗加密短报文、无线电对讲等</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、应用场景：日常通联、指挥通信、演习演练、全球作战、安全活动、应急通讯</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、特色优势：全域指挥，永不断联；高强度加密，坚不可破；平战两用，物超所值</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260415最近版宣传册，其中B，改为“北斗加密短报文”】</p>
+    </div>
+  </div>
+
+  <!-- 101 -->
+  <div class="q" id="q-101" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 101.</span>
+      <span class="q-stem">在展会等场合，需要较短的时间介绍好产品，着重说明哪些问题</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、公司是做什么的</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、生产的产品是什么</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、产品可以解决客户什么问题</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、产品的优势是什么</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：24年6月3日，陈总在例会提醒】</p>
+    </div>
+  </div>
+
+  <!-- 102 -->
+  <div class="q" id="q-102" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 102.</span>
+      <span class="q-stem">MF的服务端/设备安全体现在：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、MF设备即插即用，提高了追踪定位的难度</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、MF内置并默认开启自主防御防火墙系统，通过与设备的深度整合，无缝实现对攻击行为的有效预判及联合防御</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、MF通过技术手段对设备运行环境进行保护，避免运行环境被破坏和恶意分析</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、MF通过技术手段对设备上运行的服务进行了加密，确保服务运行安全可靠</span></li>
+    </ul>
+  </div>
+
+  <!-- 103 -->
+  <div class="q" id="q-103" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 103.</span>
+      <span class="q-stem">管理平台是不是只有管理员可登录？管理者有哪些权限？不能做什么？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、管理平台只有授权的管理员账号能登录</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、管理员的权限，在创建时，会根据其账号的管理范围来定义，可以具体到能否使用某一项功能。但是管理员只能在管理平台进行相关设置，不能直接对服务器数据进行操作，因为服务器数据都有容器保护</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、管理平台有审计功能，管理员的操作会被记录下来，而且不能更改，不能删除。管理员也无法通过其他途径登录</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、管理平台还设有零号管理员，对于平台重要的管理功能，只有通过零号管理员手中的ukey进行功能授权，才可进行操作</span></li>
+    </ul>
+  </div>
+
+  <!-- 104 -->
+  <div class="q" id="q-104" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 104.</span>
+      <span class="q-stem">当在KX管理后台配置了相关账号可使用HX后，对应的KX登录对应的视频指挥服务器后，在其工作台可看到调起HX功能的入口</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【20260312，跨部门分享会产品部分享，登录对应的KX服务器，工作台能看到HX入口】</p>
+    </div>
+  </div>
+
+  <!-- 105 -->
+  <div class="q" id="q-105" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 105.</span>
+      <span class="q-stem">目前KX设置发送“工作秘密”时，支持发送的消息是：文字、图片、文件、表情</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：PC端只能发上面这四种，但移动端可以发语音、视频】</p>
+    </div>
+  </div>
+
+  <!-- 106 -->
+  <div class="q" id="q-106" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 106.</span>
+      <span class="q-stem">KX的自研图文识别，可提取文件中文字，仅留存本地，避免上传到云端第三方平台</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：陈总发产品体系PPT-20260604】</p>
+    </div>
+  </div>
+
+  <!-- 107 -->
+  <div class="q" id="q-107" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 107.</span>
+      <span class="q-stem">工作秘密消息可全程防外泄，包括禁止复制，允许在系统内转发；下载后仍保持“工作秘密”属性，可从源头有效防范敏感数据外泄风险</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：周总发的工作MM移动办公系统20260521；不能下载，转发后仍保持属性】</p>
+    </div>
+  </div>
+
+  <!-- 108 -->
+  <div class="q" id="q-108" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 108.</span>
+      <span class="q-stem">对比BK通信系统是私有化部署的专用通信系统，微信由于用户多可以“大隐隐于市”</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：“隐”的根本不在于用户多，而在于数据包是否有显著特征。BK通信系统使用目前普遍采用的XMPP协议，无法从数据包上将它与其它XMPP协议数据包区分开来。微信虽然用户多，但是根据相关法规，它作为社交平台通信工具，其通信数据应当保留一段时间在其平台上，因此不可能达到“隐”的目的。而且它对转发没有任何限制，否则就不会有这么多的微信泄密事件。】</p>
+    </div>
+  </div>
+
+  <!-- 109 -->
+  <div class="q" id="q-109" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 109.</span>
+      <span class="q-stem">加密MF公司系MF设备与软件的生产者，由MF公司直接提供相关网络运营服务</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：直接提供对应的MF网络运营服务的是密主。公司根据网络安全法第四十七条规定，一旦接到有关部门的通知，将立即对相应的MF远程实施停止运行的措施，除此之外，公司无法对MF及其终端应用进行任何管控】</p>
+    </div>
+  </div>
+
+  <!-- 110 -->
+  <div class="q" id="q-110" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 110.</span>
+      <span class="q-stem">正常情况下，MF或MD支持全球90%以上国家或地区手机号注册登录，但部分国家可能对平台发的短信过滤，导致用户收不到</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：关于客户若干常见问题及答复-20240712】</p>
+    </div>
+  </div>
+
+  <!-- 111 -->
+  <div class="q" id="q-111" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 111.</span>
+      <span class="q-stem">“T+”图片万一被截获，也无法通过分析解析出里面的内容，因为：一是“T+”外观与普通照片无差别，具有很强隐蔽性，而且具有很强的抗隐写分析能力，极难被检测出是隐写图片；二是__________</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、“T+”数字图像是精心构造的，具有无法分析的特点</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、“T+”图片不能保存在手机</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、“T+”的敏感信息类型只限少量文本，因此无需解析</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、“T+”内隐藏的信息经过加密，无法解析出真实的内容</span></li>
+    </ul>
+    <div class="cut-note">注：202609 前半段截图分辨率较低，以上文字为尽力辨认所得，个别字词可能与原文略有出入。</div>
+  </div>
+
+  <!-- 112 -->
+  <div class="q" id="q-112" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 112.</span>
+      <span class="q-stem">BK通信系统可发送加密的即焚消息包括了阅后即焚（文本/图片）和听后即焚（语音）等，下列说法正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、听后即焚，可听2次，即自动销毁</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、听后即焚，语音可查看30秒</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、阅后即焚，文字每个字1秒，最低仅可查看20秒</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、阅后即焚，文字每个字1秒，最高可查看300秒</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：阅后即焚、听后即焚可听3次，图片可查看60秒，文字每个字1秒，最低10秒】</p>
+    </div>
+    <div class="cut-note">注：202609 前半段截图分辨率较低，以上文字为尽力辨认所得，个别字词可能与原文略有出入。</div>
+  </div>
+
+  <!-- 113 -->
+  <div class="q" id="q-113" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 113.</span>
+      <span class="q-stem">在描述我司产品与蓝信对比的优势时，下面哪个说法不正确：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、专用性高：我司产品为安全通信而生，蓝信是党政办公</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、音视频强：音视频架构自研，故有完备的视频指挥系统，还特别适合跨境视频通信</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、服务有保障：作为民企，面对客户的服务能力强且响应效率高</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、包有去特征：我司APP数据包弱特征，有较多普通客户，用户身份不敏感；蓝信国企背景，用户党政属性强，数据包特征明显，不适合做境外安全通信</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：以“20260724 陈总发公司产品与蓝信的区别”为主，结合“20260708 周总在销售中心群转发我司产品与蓝信对比”，A应该是强调“安全性高”】</p>
+    </div>
+  </div>
+
+  <!-- 114 -->
+  <div class="q" id="q-114" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 114.</span>
+      <span class="q-stem">以下关于公司产品应用方案的描述，不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、KX：面向常态化内部沟通，替代微信，传输工作秘密；适合日常通联</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、HS+HX（SH体系）：面向动态外勤、现场任务指挥，强调定位、实时视频图传、态势协同；适合执勤、应急行动</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、日常办公用“KX” + 应急任务启用“HX + HS”指挥平台，一套服务器底座打通</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、QYT（对讲机）：无公网时的保底加密通信</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：参考：陈总在销售中心大群发“北卡科技产品核心优势20260728”、“北卡科技公司与产品概述20260728”，选项D，强调的应该是“卫星/自组网加密通信”，才是无公网时的保底加密通信，对讲机不算】</p>
+    </div>
+  </div>
+
+  <!-- 115 -->
+  <div class="q" id="q-115" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 115.</span>
+      <span class="q-stem">关于BK通信系统如何保护服务器安全，下列说法正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、数据不留存：服务器只做身份验证、加密数据转发，不保存数据，无法窥见或破解通信内容</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、服务器强防护：服务器经过层层的WAF防护、可自定义防护策略</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、服务器私有化部署：客户自主运营，即使厂家也无法控制客户的BK通信系统</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、互联网安全服务：外网安全免费保障，由厂家负责管理</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【修改说明：20250306修改题干，确保改为保护】</p>
+    </div>
+    <div class="cut-note">注：202609 前半段截图分辨率较低，以上文字为尽力辨认所得，个别字词可能与原文略有出入。</div>
+  </div>
+
+  <!-- 116 -->
+  <div class="q" id="q-116" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 116.</span>
+      <span class="q-stem">安全文档不在服务器，在本地如何管控？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、用户下载安全文档，不是以文件形态保存在手机上，而以一种特殊加密载体形态留存，只有BK通信系统才能访问</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、安全文档权限仍受到服务器管控，终端每次打开安全文档，都要自动向服务器确认权限</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、终端打开安全文档自动向服务器确认权限，服务器会将确认权限请求转给安全文档创建者，创建者同意后终端才能阅读</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、如果安全文档创建者禁止当前用户阅读，或者安全文档到期，将无法阅读</span></li>
+    </ul>
+  </div>
+
+  <!-- 117 -->
+  <div class="q" id="q-117" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 117.</span>
+      <span class="q-stem">近年来微信泄密严重，导致相关领导干部被问责，军队保密手机应用范围和应用场景比较受限，携带不便，干部怕丢失受影响，“KX”填补了保密手机与微信之间的真空，提供一个更便捷、更安全的工作秘密通信手段。“KX”具有以下功能：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、军队内部日常工作通联，军队与政府部门、军工企业之间安全通信</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、可发送加密文件、文字、语音、图片等</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、可发送通知公告、安全文档、加密电话、视频会议等功能，保障工作秘密、决策部署传达</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、手机端的数据加密与屏幕防录屏功能，确保敏感工作信息不外泄</span></li>
+    </ul>
+    <div class="cut-note">注：202609 前半段截图分辨率较低，以上文字为尽力辨认所得，个别字词可能与原文略有出入。</div>
+  </div>
+
+  <!-- 118 -->
+  <div class="q" id="q-118" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 118.</span>
+      <span class="q-stem">SH一体机的“一体”主要体现为下几点：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、服务端与指挥端合为一体</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、多套系统（KX、HS、HX）融为一体</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、网络、硬件与软件系统合为一体</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、复盘时多路视频与轨迹呈现为一体</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260609在销售中心群，陈总说明双虎一体机的“一体”。D，是虎视的“复盘”功能的状态，不是一体机的“一体”】</p>
+    </div>
+  </div>
+
+  <!-- 119 -->
+  <div class="q" id="q-119" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 119.</span>
+      <span class="q-stem">“KX内置VPN隧道”加密技术的几大特点是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、无需安装第三方工具，与我司应用深度结合，无需设置、无感启用</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、专用VPN隧道仅限我司应用数据传输，不影响设备上其他应用的网络通道</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">C、专用VPN隧道传输的数据可在不同的节点随机选择跳转</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、专用VPN隧道，为用户提供更便捷的专属安全传输通路</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260622仰清在销售中心群发关于“KX内置VPN隧道”加密技术的三大特点；答案C，应该归到YZBH产品特点中】</p>
+    </div>
+  </div>
+
+  <!-- 120 -->
+  <div class="q" id="q-120" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 120.</span>
+      <span class="q-stem">下面关于北卡产品资质壁垒的说法，正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、SMKX：国内少数同时具备【涉密信息系统产品检测证书 + 军用信息安全产品认证（军C）】私有化IM产品；大部分竞品只能拿到单一资质</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、全套资质：商用密码产品认证、等保三级、公安部信息安全产品检测、军队采购入库资质；安全通信资质大满贯</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、产品合规分层：政务版KX：合规传输工作秘密，替代微信办公，满足新保密法要求；SMKX：承载秘密、机密级信息（内网专网场景）</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、核心亮点：同一技术底座，一套产品体系覆盖涉密内网、政务互联网、军队、海外驻外机构多类合规场景</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：参考：陈总在销售中心大群发“北卡科技产品核心优势20260728”、“北卡科技公司与产品概述20260728”】</p>
+    </div>
+  </div>
+
+  <!-- 121 -->
+  <div class="q" id="q-121" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 121.</span>
+      <span class="q-stem">关于耳机摄像头下列说法正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、使用我司研发的手机APP“BKG”可实现对耳机摄像头的操控</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、手机端可对采集到的视频端进行实时人脸识别</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、同步将视频流实时加密回传至HS指挥平台</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、由于耳机采用非常规的热点模式，即耳机作为热点，导致有些手机无法同时连4/5G网，目前仅能支持VIVO手机的BKG，其他手机后续争取适配</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、目前视频采集时长仅约25-30分钟，如需长时间工作，需加项圈式充电宝</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：参考20260804 陈总发虎视连接耳机摄像头的说明】</p>
+    </div>
+  </div>
+
+  <!-- 122 -->
+  <div class="q" id="q-122" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 122.</span>
+      <span class="q-stem">我司是一家安全通信指挥装备制造商。不是纯软件公司，而是软硬件集成公司，未来更多的是硬件形态；也不是网络安全公司，而是通信系统公司，安全是产品主要特征。</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260615 陈总在销售中心群发布公司定位】</p>
+    </div>
+  </div>
+
+  <!-- 123 -->
+  <div class="q" id="q-123" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 123.</span>
+      <span class="q-stem">你们的产品已经是消息加密了，为什么还要使用“T+”等技术？答：“T+”可以发挥独特作用，包括：（1）用于隐蔽通信。“T+”可将敏感、私密信息加密隐藏在普通图片中，通过任何平台安全传送，其他应用无法打开和解析隐藏的内容，具有抗隐写分析的能力。因此也可以说是一种应急备用通信手段（2）（___）（3）该技术可还用于身份认证，确保用户身份可信</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、“T+”用于增强BK通信系统所有版本的安全性</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、使用“T+”这个很有特色的功能，可以增强用户对产品的信心</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">C、终端利用“T+”保存重要保密信息，增强了终端数据安全性</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、“T+”可以利用其他平台生成，以便紧急时通信</span></li>
+    </ul>
+  </div>
+
+  <!-- 124 -->
+  <div class="q" id="q-124" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 124.</span>
+      <span class="q-stem">BK通信系统服务端不能由客户自行安装，以下原因描述不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">A、BK通信系统服务端安装时，需要根据系统账号数量进行分布式/集群部署，并进行相关适配，包括硬件兼容性适配、授权数量等。也因为这个原因，系统不应安装在客户现有的服务器中，以免因兼容性问题影响BK通信系统以及服务器原有系统的后续正常服务</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、部署与适配的专业性较强，且该过程不涉及客户的任何信息，因此客户不需要接触</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、从保护客户利益，以及公司产品保护的角度看，BK通信系统服务端安装包不应单独留存在外，以免让无关人员接触到</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">D、BK通信系统服务端安装周期很长，过程很复杂，客户没有能力自行安装</span></li>
+    </ul>
+  </div>
+
+  <!-- 125 -->
+  <div class="q" id="q-125" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 125.</span>
+      <span class="q-stem">客户的系统为100个账号时，通常网络带宽需求的参考配置为：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、50M—100M</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、200M—300M</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、500M-800M</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、1G—2G</span></li>
+    </ul>
+  </div>
+
+  <!-- 126 -->
+  <div class="q" id="q-126" data-type="单选">
+    <div class="q-head">
+      <span class="q-no">* 126.</span>
+      <span class="q-stem">关于BH的优势，下列说法不正确的是：</span>
+      <span class="tags"><span class="tag tag-type">单选</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">A、机密性：采用应用层加密，密钥动态生成、逐会话唯一</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">B、随机性：链路的路径和端口动态变化，提升追踪溯源难度</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">C、伪装性：每次跳转后数据包都会重新伪装，攻击者更难对数据识别过滤</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">D、安全性：链路静默时端口不响应扫描，增强抗探测能力</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读见周总发“YZBH宣讲PPT 20261016”，机密性描述“链路采用多层嵌套加密，密钥动态生成、逐会话唯一”】</p>
+    </div>
+  </div>
+
+  <!-- 127 -->
+  <div class="q" id="q-127" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 127.</span>
+      <span class="q-stem">MD核心技术包括：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、快速部署能力：无需公网固定IP，主机即插即用，超级迅捷</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、网络透传通信：支持文字、语音、图片、文件、语音通话透传</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、帧级加密通话：真正“端到端”协商产生密钥，语音流实现“帧加密”</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、功能强大：支持阅后即焚、听后即焚、阅时保护；密主可远程一键禁用用户账号、远程销毁对方聊天内容</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：本题强调MD“核心”技术，相对是比较新，也是区别于竞品的，D虽然是MD的功能，阅后即焚等功能相对较普遍。见《微型加密通信解决方案》】</p>
+    </div>
+  </div>
+
+  <!-- 128 -->
+  <div class="q" id="q-128" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 128.</span>
+      <span class="q-stem">以下对YZBH的描述，正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、YZBH不是VPN，而一种新型的数据加密与隐踪系统，技术机理完全不同于VPN</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、数据包全程加密，每经一个节点会重新封装成新的通用包</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、数据包不含源/目的地址，路径动态变化，极难被追踪</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、每个节点还会同步混入噪声数据，隐匿真实数据，检测极难</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">E、用户均可以按需通过管理平台配置链路节点及跳转策略</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：综合，20261013《YZBH注意事项及常见问题》，以及20261016周总发的YZBH-PPT，E不对，是因为：如果是终端版，不能自行配置，需提前选定】</p>
+    </div>
+  </div>
+
+  <!-- 129 -->
+  <div class="q" id="q-129" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 129.</span>
+      <span class="q-stem">关于BH终端版与专业版的不同，下列描述正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、专业版主要为专业客户服务</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、专业版有交付管理平台，客户可以自己配置链路</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、终端版，只有设备终端，不交付管理平台</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、但终端版的链路可在公共管平台配置</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读】20261016 周总同步BH销售新的信息，终端版“链路他采购时候提前说好需求，我们给他配，终端版不交付管理平台”</p>
+    </div>
+  </div>
+
+  <!-- 130 -->
+  <div class="q" id="q-130" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 130.</span>
+      <span class="q-stem">以下对虎视指挥端新特性描述正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、“指挥视频实时录制与即时复盘”已实现指挥过程中多路视频的同步录制和即时回放，可不中断行动且无需等待转码，实时复盘回顾现场情况</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、基于新的视频录制技术，大幅压缩了指挥视频文件下载转码时间</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、视频指挥在侧栏模式下，侧栏小画面切到主画面时，小画面也能同时显示，提升了使用体验</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、当网络波动引发画面短暂中断时，将自动冻结并停留于中断前最后一帧，避免频繁黑屏与黑帧闪烁</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读】20260914 例会介绍的产品新特点</p>
+    </div>
+  </div>
+
+  <!-- 131 -->
+  <div class="q" id="q-131" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 131.</span>
+      <span class="q-stem">以下对SH系统的描述，哪些是正确的：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、可在管理平台设置是否在指挥结束不显示设备最后定位</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、可在指挥端关闭外设声音</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、HX定位标记可跳转第三方地图导航</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、28181标准协议的外设定位信息可提取显示在地图上</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：10月份例会，多次提及虎视7.0.13和虎信1.0.6版本的新功能】</p>
+    </div>
+  </div>
+
+  <!-- 132 -->
+  <div class="q" id="q-132" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 132.</span>
+      <span class="q-stem">以下哪些属于海外应用的能力：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、具有安图功能</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、具有定时销毁功能</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、支持Callkit技术</span></li>
+      <li class="opt"><span class="mark check"></span><span class="txt">D、可选择“稳定优先”和“速度优先”模式传输文件</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、支持英、阿、西、法、日、俄、韩等10种语言</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：MAC版，3.3.3版本支持安图、销毁，callkit等；Callkit，虽然只是ios支持，但说海外应用支持本身没有错，此外，鸿蒙支持类Callkit技术；“稳定优先”和“速度优先”，目前是MF的功能】</p>
+    </div>
+  </div>
+
+  <!-- 133 -->
+  <div class="q" id="q-133" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 133.</span>
+      <span class="q-stem">BK通信系统只卖给官方机构、合法经营的商业机构。内部泄密（或违法行为），实质是其主观行为，与是否使用BK通信系统无关，公司可配合调查和取证</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：公司没有取证手段。服务器私有化部署，公司无任何权限；且BK通信系统的通信服务器只做转发，不留存通信数据；即便是未接收暂存的消息，因其是端到端加密，也只有用户自己才能解密；用户终端也只有用户自己才能打开】</p>
+    </div>
+  </div>
+
+  <!-- 134 -->
+  <div class="q" id="q-134" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 134.</span>
+      <span class="q-stem">采用云服务器部署BK通信系统，由于是在云服务器上，无法保证密钥管理的安全</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：BK通信系统的云服务器部署，只是使用云计算的基础设施（主要是存储空间和网络访问），通信的密钥管理仍然是由系统自身来管理的，且系统是经过安全加固，关键数据库也加密保密，并且运行在我司创建和控制的虚拟机上，外部无法访问。且对消息加密的会话密钥是通信双方自动协商产生的，服务端不参与会话密钥生成，仍然是端到端的加密。因此是安全的】</p>
+    </div>
+  </div>
+
+  <!-- 135 -->
+  <div class="q" id="q-135" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 135.</span>
+      <span class="q-stem">“KX”是党政部门专用的“移动加密即时通信系统”，犹如私有版的加密微信，实现随时随地的移动办公与安全通信，可传输工作秘密</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 136 -->
+  <div class="q" id="q-136" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 136.</span>
+      <span class="q-stem">《网络安全法》第四十七条规定“发现法律、行政法规禁止发布或者传输的信息的，应当立即停止传输该信息，采取消除等处置措施，防止信息扩散，保存有关记录，并向有关主管部门报告。”因此，公司一旦接到有关部门的通知，将立即对相应的MF远程实施停止运行的措施。但除此之外，公司无法对MF及其终端应用进行任何管控</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+  </div>
+
+  <!-- 137 -->
+  <div class="q" id="q-137" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 137.</span>
+      <span class="q-stem">办理设备正常试用时，任何客户都必须有《产品试用约定书》，否则就不能交付</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：特殊情况不能用《产品试用约定书》的可用《试用产品接收单》。】</p>
+      <p>【20250311修改说明，解读：原题为“客户”，改为“设备”，因为2C销售试用，只是账号；只有2B才用设备试用条款，避免歧义】</p>
+    </div>
+  </div>
+
+  <!-- 138 -->
+  <div class="q" id="q-138" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 138.</span>
+      <span class="q-stem">由于BH所使用的设备是标准品，配置、授权后，各用户之间的设备的可以混用的</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：20260928产品进展PPT：需要根据公司销售策略，确认该用户所采购节点数量、光影猫设备数量、使用时间等信息，由我司在生产时进行配置、授权。不同用户之间的光影猫设备不能混用】</p>
+    </div>
+  </div>
+
+  <!-- 139 -->
+  <div class="q" id="q-139" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 139.</span>
+      <span class="q-stem">KX新的自研VPN隧道加密技术，无需用户额外手动安装配置，并且消除了对客户端体验的影响</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：这指的是客户端】</p>
+    </div>
+  </div>
+
+  <!-- 140 -->
+  <div class="q" id="q-140" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 140.</span>
+      <span class="q-stem">KX的VPN隧道部署需要进行额外的配置，以及可能需要申请独立的服务器，因此，KX对外提供部署更新的服务端默认不包含VPN隧道服务</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：但服务部署需要额外配置；两题放在一起强化正确认识】</p>
+    </div>
+  </div>
+
+  <!-- 141 -->
+  <div class="q" id="q-141" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 141.</span>
+      <span class="q-stem">蓝信等平台类通信产品与BK通信系统相比，存在哪些安全隐患？</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、其通信密钥往往是由中心服务器分发或甚至使用第三方的加密方案，在服务端留存通信数据且服务端有解密能力</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、审计功能针对通信内容，对用户隐私、数据及用户信息安全性不友好</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、平台类安全产品部分模块是外部采购，非自主研发，关键技术难保障</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、平台类产品为开放性需与第三方接口对接，而某些企业直接公开接口开发文档</span></li>
+    </ul>
+  </div>
+
+  <!-- 142 -->
+  <div class="q" id="q-142" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 142.</span>
+      <span class="q-stem">以下哪些是竞品(*钉、*密信、*信、信*豆等平台级或系统级产品）存在的安全隐患：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt"><span class="mark check"></span><span class="txt">A、只能用手机号注册账号，并且APP在各平台下载到，容易被分析</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、会话密钥是采用中心服务器分发模式，密钥掌握在服务商手中，数据明文存储服务器中，泄露风险大</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、即使通信内容被加密了，但通信元数据（如：通信方、通信时间，通信时长等）均是明文，都是可随意查询或跟踪的</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、平台产品为兼容大量的第三方软件，采用开放的架构，其安全机制暴露在外，存在很大的安全隐患</span></li>
+    </ul>
+  </div>
+
+  <!-- 143 -->
+  <div class="q" id="q-143" data-type="多选">
+    <div class="q-head">
+      <span class="q-no">* 143.</span>
+      <span class="q-stem">关于BK通信系统如何保护通信安全，下列说法正确的是：</span>
+      <span class="tags"><span class="tag tag-type">多选</span><span class="tag tag-score">分值3分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark check"></span><span class="txt">A、两层加密：所有通信数据都采用国密算法做传输层和应用层加密</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">B、端到端加密：通信双方通过密钥交换算法实现“端到端加密”和“一话一密”，可抵抗中间人攻击与重放攻击</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">C、隐蔽通信：通信包弱特征，不会被相关部门流量分析出来</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">D、IP可更换：服务器IP可随时自行更换，避免被跟踪定位</span></li>
+      <li class="opt correct"><span class="mark check"></span><span class="txt">E、音视频通话加密：全流程立体安全防护，采用信令保护和媒体流帧加密，让攻击者无处下手</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【修改说明：22050306修改题干，确保改为保护，补充题支E】</p>
+    </div>
+  </div>
+
+  <!-- 144 -->
+  <div class="q" id="q-144" data-type="判断">
+    <div class="q-head">
+      <span class="q-no">* 144.</span>
+      <span class="q-stem">HS视频指挥时，各指挥员可自行选择主画面；但只有发起指挥的指挥员才能进行视频录制</span>
+      <span class="tags"><span class="tag tag-judge">判断</span><span class="tag tag-score">分值2分</span></span>
+    </div>
+    <ul class="opts">
+      <li class="opt correct"><span class="mark radio"></span><span class="txt">对</span></li>
+      <li class="opt"><span class="mark radio"></span><span class="txt">错</span></li>
+    </ul>
+    <div class="ans">
+      <div class="ans-label ans-sub">答案解析：</div>
+      <p>【解读：23年8月31日产品分享，HS各级指挥员可以自行选择主画面】</p>
+    </div>
+  </div>
+
+  <div class="footer">— 完 —</div>
+</div>
+<script>
+
+(function () {
+  var root = document.querySelector('.wrap');
+  var input = document.getElementById('searchInput');
+  var countEl = document.getElementById('searchCount');
+  var prevBtn = document.getElementById('searchPrev');
+  var nextBtn = document.getElementById('searchNext');
+  var clearBtn = document.getElementById('searchClear');
+  var filterBar = document.getElementById('filterBar');
+  var idxBox = document.getElementById('idxBox');
+
+  var marks = [];
+  var cur = -1;
+  var lastKeyword = '';
+  var timer = null;
+  var filter = '全部';
+
+  function updateUI(keyword) {
+    var n = marks.length;
+    if (!keyword) {
+      countEl.textContent = '0 / 0';
+    } else if (!n) {
+      countEl.textContent = '无匹配';
+    } else {
+      countEl.textContent = (cur + 1) + ' / ' + n;
+    }
+    prevBtn.disabled = !n;
+    nextBtn.disabled = !n;
+  }
+
+  function clearMarks() {
+    var list = root.querySelectorAll('mark.hl');
+    Array.prototype.forEach.call(list, function (m) {
+      var p = m.parentNode;
+      if (!p) return;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+    marks = [];
+    cur = -1;
+  }
+
+  function goTo(i) {
+    if (!marks.length) return;
+    if (cur >= 0 && cur < marks.length) marks[cur].classList.remove('cur');
+    cur = (i % marks.length + marks.length) % marks.length;
+    marks[cur].classList.add('cur');
+    marks[cur].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    updateUI(lastKeyword);
+  }
+
+  function search(keyword) {
+    clearMarks();
+    if (!keyword) { updateUI(''); return; }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        if (!p || p.closest('.searchbar') || p.closest('script') || p.closest('style')) return NodeFilter.FILTER_REJECT;
+        if (p.closest('.q.hide')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    var needle = keyword.toLowerCase();
+    var len = keyword.length;
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var low = text.toLowerCase();
+      var pos = low.indexOf(needle);
+      if (pos === -1) return;
+      var frag = document.createDocumentFragment();
+      var last = 0;
+      while (pos !== -1) {
+        if (pos > last) frag.appendChild(document.createTextNode(text.slice(last, pos)));
+        var mk = document.createElement('mark');
+        mk.className = 'hl';
+        mk.textContent = text.slice(pos, pos + len);
+        frag.appendChild(mk);
+        marks.push(mk);
+        last = pos + len;
+        pos = low.indexOf(needle, last);
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    updateUI(keyword);
+    if (marks.length) goTo(0);
+  }
+
+  function runSearch() {
+    clearTimeout(timer);
+    var k = input.value.trim();
+    if (k === lastKeyword) return;
+    lastKeyword = k;
+    search(k);
+  }
+
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(runSearch, 220);
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var k = input.value.trim();
+    if (k !== lastKeyword || (!marks.length && k)) {
+      lastKeyword = k;
+      clearTimeout(timer);
+      search(k);
+      return;
+    }
+    if (marks.length) goTo(cur + (e.shiftKey ? -1 : 1));
+  });
+  prevBtn.addEventListener('click', function () {
+    if (!marks.length) runSearch();
+    if (marks.length) goTo(cur - 1);
+  });
+  nextBtn.addEventListener('click', function () {
+    if (!marks.length) runSearch();
+    if (marks.length) goTo(cur + 1);
+  });
+  clearBtn.addEventListener('click', function () {
+    clearTimeout(timer);
+    input.value = '';
+    lastKeyword = '';
+    clearMarks();
+    updateUI('');
+    input.focus();
+  });
+
+  // 类型筛选
+  filterBar.addEventListener('click', function (e) {
+    var btn = e.target.closest('.fbtn');
+    if (!btn) return;
+    filter = btn.getAttribute('data-filter');
+    Array.prototype.forEach.call(filterBar.querySelectorAll('.fbtn'), function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.q'), function (card) {
+      card.classList.toggle('hide', filter !== '全部' && card.getAttribute('data-type') !== filter);
+    });
+    Array.prototype.forEach.call(idxBox.querySelectorAll('.idx-item'), function (a) {
+      a.classList.toggle('hide', filter !== '全部' && a.getAttribute('data-type') !== filter);
+    });
+    lastKeyword = '';
+    runSearch();
+  });
+
+  // 索引点击跳转
+  idxBox.addEventListener('click', function (e) {
+    var a = e.target.closest('.idx-item');
+    if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+
+</script>
+</body>
+</html>
